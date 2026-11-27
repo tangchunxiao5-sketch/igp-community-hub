@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="IGP official events and student-led project recruitment, in English and Chinese.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IGP Community Hub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: an atlas band (map + headline) over a sticky filter rail; events read as a dated schedule, projects as a recruiting board. */
+:root{
+  --paper:#F3F5F8; --surface:#FFFFFF; --sunk:#E9EDF2; --ink:#0F1B2D; --muted:#5A6678; --line:#D9DFE7;
+  --event:#2545C4; --event-soft:#E5EAFB; --project:#0B7A63; --project-soft:#DBF1EA;
+  --land:#D4DCE6; --sea:#EEF2F6; --warn:#B4530B; --warn-soft:#FBEEDF; --danger:#B42318;
+  --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06);
+  --f-display:"Archivo","IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0B121E; --surface:#121B2A; --sunk:#0F1724; --ink:#E6EBF2; --muted:#93A0B3; --line:#243146;
+  --event:#8199FF; --event-soft:#1A2547; --project:#39C49F; --project-soft:#0F2E28;
+  --land:#223047; --sea:#0F1828; --warn:#F0A35A; --warn-soft:#33220F; --danger:#F97066;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B121E; --surface:#121B2A; --sunk:#0F1724; --ink:#E6EBF2; --muted:#93A0B3; --line:#243146;
+  --event:#8199FF; --event-soft:#1A2547; --project:#39C49F; --project-soft:#0F2E28;
+  --land:#223047; --sea:#0F1828; --warn:#F0A35A; --warn-soft:#33220F; --danger:#F97066;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}}
+:root[data-theme="dark"] .logo{filter:brightness(0) invert(1)}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--event);outline-offset:2px;border-radius:6px}
+a{color:var(--event)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.logo{height:26px;width:auto;display:block}
+.top nav{display:flex;gap:4px;margin-left:8px}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;padding:8px 10px;border-radius:8px}
+.top nav a:hover,.top nav a[aria-current="page"]{color:var(--ink);background:var(--sunk)}
+.top .sp{flex:1}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.ev{background:var(--event);border-color:var(--event);color:#fff}
+.btn.pj{background:var(--project);border-color:var(--project);color:#fff}
+:root[data-theme="dark"] .btn.ev,:root[data-theme="dark"] .btn.pj{color:#0B121E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.ev,:root:not([data-theme="light"]) .btn.pj{color:#0B121E}}
+.btn.ghost{border-color:transparent;background:none}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.danger{color:var(--danger)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+@media (max-width:720px){.top nav{display:none}.logo{height:22px}}
+
+/* hero */
+.hero{padding-block:36px 28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-stretch:78%;font-weight:800;line-height:.98;letter-spacing:-.015em}
+.hero h1 span{display:block;color:var(--muted);font-weight:600;font-stretch:100%;font-size:.42em;letter-spacing:0;margin-top:14px;line-height:1.3}
+.hero p.lede{color:var(--muted);max-width:44ch;margin:16px 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid var(--line);padding-top:16px}
+.stat b{display:block;font:700 30px/1 var(--f-display);font-stretch:80%}
+.stat small{color:var(--muted);font-size:13px}
+.stat.ev b{color:var(--event)} .stat.pj b{color:var(--project)}
+.atlas{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.atlas svg{display:block;width:100%;height:auto}
+.atlas .land{fill:var(--land)}
+.atlas .grat{stroke:var(--line);stroke-width:.6;fill:none}
+.pin{cursor:pointer}
+.pin circle.ev{fill:var(--event)} .pin circle.pj{fill:var(--project)}
+.pin circle.halo{fill:none;stroke-width:2}
+.pin circle.halo.ev{stroke:var(--event)} .pin circle.halo.pj{stroke:var(--project)}
+.pin text{font:600 10px var(--f-mono);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin:hover circle:not(.halo),.pin.on circle:not(.halo){stroke:var(--surface);stroke-width:2.5}
+.atlas-legend{position:absolute;left:12px;top:12px;display:flex;gap:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);padding:6px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+.dot.ev{background:var(--event)} .dot.pj{background:var(--project)}
+.atlas-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:var(--surface);font-size:12px;color:var(--muted)}
+.pop{position:absolute;z-index:5;width:min(280px,calc(100% - 24px));background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px}
+.pop h4{margin:0 0 6px;font:600 13px var(--f-body)}
+.pop ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:180px;overflow:auto}
+.pop li button{all:unset;cursor:pointer;display:flex;gap:7px;align-items:baseline;font-size:13px;line-height:1.35}
+.pop li button:hover{color:var(--event)}
+.pop .x{position:absolute;right:6px;top:4px;border:0;background:none;color:var(--muted);font-size:18px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-block:24px 20px}}
+
+/* filters */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 61px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.rail .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+.rail input[type=search],.rail select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;font-size:14px;min-width:0}
+.rail input[type=search]{flex:1 1 200px}
+.rail select{flex:0 1 auto;max-width:210px}
+.chip-on{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.rail{position:static}.rail select{flex:1 1 45%;max-width:none}}
+
+section.block{padding-block:40px 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(26px,3.2vw,34px);font-stretch:85%;font-weight:750}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.count{font:500 14px var(--f-mono);color:var(--muted);margin-left:8px;font-stretch:100%}
+
+/* schedule */
+.sched{display:grid;gap:10px}
+.ev-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ev-row.past{background:transparent}
+.ev-row.past .date{color:var(--muted)}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:14px;color:var(--event)}
+.date .m{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.date .d{font:800 34px/1 var(--f-display);font-stretch:75%}
+.date .w{font-size:12px;color:var(--muted)}
+.ev-row h3{font:600 17px/1.3 var(--f-body);letter-spacing:0}
+.ev-row h3 button{all:unset;cursor:pointer}
+.ev-row h3 button:hover{text-decoration:underline;text-underline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px;margin-top:5px}
+.meta .tm{font-family:var(--f-mono);font-size:12.5px}
+.badge{display:inline-flex;align-items:center;gap:4px;font:600 11px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+.b-online{background:var(--event-soft);color:var(--event)}
+.b-offline{background:var(--sunk);color:var(--ink)}
+.b-past{background:var(--sunk);color:var(--muted)}
+.b-open{background:var(--project-soft);color:var(--project)}
+.b-filled{background:var(--sunk);color:var(--muted)}
+.b-draft{background:var(--warn-soft);color:var(--warn)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+@media (max-width:640px){.ev-row{grid-template-columns:60px minmax(0,1fr);gap:12px}.ev-row .act{grid-column:1/-1}.ev-row .act .btn{width:100%}.date .d{font-size:28px}.date{padding-right:10px}}
+details.past-wrap{margin-top:18px}
+details.past-wrap summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;padding:8px 0;list-style:none}
+details.past-wrap summary::before{content:"+ ";font-family:var(--f-mono)}
+details.past-wrap[open] summary::before{content:"– "}
+details.past-wrap .sched{margin-top:8px}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--muted);text-align:center;background:var(--surface)}
+.empty b{display:block;color:var(--ink);margin-bottom:4px}
+
+/* calendar */
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cal-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.cal-head b{font-family:var(--f-display);font-size:18px;font-stretch:85%;min-width:150px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-grid .dow{font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+.cell{min-height:92px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 6px;font-size:12px}
+.cell:nth-child(7n){border-right:0}
+.cell .n{font-family:var(--f-mono);color:var(--muted)}
+.cell.today .n{color:var(--surface);background:var(--event);border-radius:4px;padding:0 4px}
+.cell.out{background:var(--sunk)}
+.cell button{all:unset;cursor:pointer;display:block;margin-top:3px;padding:2px 5px;border-radius:4px;background:var(--event-soft);color:var(--event);font-size:11.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.cell button.past{background:var(--sunk);color:var(--muted)}
+@media (max-width:640px){.cell{min-height:56px}.cell button{font-size:0;width:8px;height:8px;padding:0;border-radius:50%;display:inline-block;margin-right:2px}}
+
+/* projects */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.pcard .loc{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.pcard h3{font:650 18px/1.25 var(--f-display);font-stretch:92%;margin-top:10px}
+.pcard h3 button{all:unset;cursor:pointer}
+.pcard h3 button:hover{color:var(--project)}
+.role{margin-top:8px;font-size:13.5px}
+.role b{display:block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--project);margin-bottom:2px}
+.pcard p{color:var(--muted);font-size:14px;margin:8px 0 0}
+.pcard .facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.pcard .foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard .foot small{color:var(--muted);font-size:12px}
+@media (max-width:400px){.board{grid-template-columns:1fr}}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.process div{padding:14px 16px;border-right:1px solid var(--line)}
+.process div:last-child{border-right:0}
+.process .k{font:500 12px var(--f-mono);color:var(--project)}
+.process b{display:block;font-size:14px;margin-top:4px}
+.process span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.process{grid-template-columns:1fr 1fr}.process div:nth-child(2){border-right:0}.process div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+footer{padding-block:48px 40px;color:var(--muted);font-size:13px}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(8,14,24,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(24px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+.sheet{position:relative;width:min(640px,100%);background:var(--surface);border-radius:14px;box-shadow:var(--shadow);margin:auto 0}
+.sheet .bar{height:6px;border-radius:14px 14px 0 0;background:var(--event)}
+.sheet.pj .bar{background:var(--project)}
+.sheet .in{padding:22px 24px 24px}
+.sheet h2{font-size:26px;font-stretch:85%;margin-top:8px}
+.sheet .close{position:absolute;right:10px;top:14px;border:0;background:var(--sunk);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;font-size:14px;margin:16px 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+form.f{display:grid;gap:12px;margin-top:6px}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.f label small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 10px;font-size:14px;font-weight:400;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f .note{font-size:12.5px;color:var(--muted)}
+.f .err{color:var(--danger);font-size:13px}
+.f .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:520px){.f .two{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}.sheet .in{padding:20px 16px}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:14px;z-index:80}
+
+/* admin */
+.admin{padding-block:28px 40px}
+.atabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0}
+.atabs button{border:0;background:none;padding:10px 12px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.atabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pipe button{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.pipe button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pipe b{display:block;font:800 28px/1 var(--f-display);font-stretch:78%}
+.pipe small{color:var(--muted);font-size:12.5px}
+.pipe .s-new b{color:var(--warn)}
+@media (max-width:640px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.afilt{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.afilt select,.afilt input{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;font-size:14px}
+.apps{display:grid;gap:10px}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}
+.app h4{margin:0;font:600 15px var(--f-body)}
+.app .who{font-size:13.5px;margin-top:6px;display:grid;gap:2px}
+.app .who span{color:var(--muted)}
+.app .msg{font-size:13.5px;margin-top:8px;padding:8px 10px;background:var(--sunk);border-radius:6px;white-space:pre-wrap}
+.app .ctl{display:grid;gap:8px;align-content:start}
+.app .ctl select,.app .ctl input,.app .ctl textarea{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 8px;font-size:13px;width:100%}
+.app .ctl textarea{min-height:56px}
+.st{font:600 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 7px;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.st.new{background:var(--warn-soft);color:var(--warn)}
+.st.contacted{background:var(--event-soft);color:var(--event)}
+.st.introduced{background:var(--event-soft);color:var(--event)}
+.st.matched{background:var(--project-soft);color:var(--project)}
+@media (max-width:760px){.app{grid-template-columns:1fr}}
+.ctable{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ctable th,.ctable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctable th{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk)}
+.ctable td.acts{white-space:nowrap;text-align:right}
+.tscroll{overflow-x:auto}
+.login{max-width:380px;margin:36px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.login h3{font:650 20px/1.3 var(--f-display);margin:0 0 4px}
+.login p.sub{color:var(--muted);font-size:14px;margin:0 0 6px}
+.admin-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.admin-bar b{color:var(--ink)}
+.lock{max-width:520px;margin:60px auto;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.pin circle.halo{animation:pulse 2.6s ease-out infinite}@keyframes pulse{0%{opacity:.7;r:7}100%{opacity:0;r:16}}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#" aria-label="InGenius Prep"><img class="logo" alt="InGenius Prep" src="data:image/png;base64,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"></a>
+    <nav aria-label="Sections">
+      <a href="#events" data-i="navEvents">IGP Events</a>
+      <a href="#projects" data-i="navProjects">Student Projects</a>
+    </nav>
+    <span class="sp"></span>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-zh" type="button" aria-pressed="false">中文</button>
+    </div>
+    <a class="btn sm" id="team-btn" href="#admin" hidden data-i="team">Team workspace</a>
+  </div>
+</header>
+
+<main id="public">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-i="eyebrow">InGenius Prep · Community</div>
+        <h1 style="margin-top:12px"><span style="display:inline;color:inherit;font:inherit;margin:0;letter-spacing:inherit" data-i="h1">IGP Community Hub</span><span data-i="h1sub">Official events and student-led projects, on one map</span></h1>
+        <p class="lede" data-i="lede">Find IGP admissions events near you, or join a project another IGP student is building. IGP reviews every application and makes the introduction.</p>
+        <div class="stats">
+          <div class="stat ev"><b id="st-ev">–</b><small data-i="stUp">upcoming events</small></div>
+          <div class="stat pj"><b id="st-pj">–</b><small data-i="stOpen">projects recruiting</small></div>
+          <div class="stat"><b id="st-rg">–</b><small data-i="stRegions">regions</small></div>
+        </div>
+      </div>
+      <div class="atlas" id="atlas">
+        <div class="atlas-legend"><span><i class="dot ev"></i><span data-i="lgEv">IGP events</span></span><span><i class="dot pj"></i><span data-i="lgPj">Student projects</span></span></div>
+        <svg id="map" viewBox="0 18 1000 404" role="img" aria-label="Map of IGP events and student projects">
+          <g class="grat" id="grat"></g>
+          <path class="land" d="M334.5,478.4L333.7,479.9L332.9,481.1L327.1,480.7L320.9,480.9L317.4,480L317.4,479.9L315.9,479L322.1,479.2L328.1,479.4L330.2,478.3L331.6,477.3ZM57.8,476.9L52.4,477.3L48.8,476.3L47.2,475.4L47,475.2L45.2,474.4L46.9,473.4L52.1,473.8L54.9,474.7L57,475.7ZM374.6,472.9L378,474.1L379.2,475.8L379.5,477L379.6,478.4L375.3,479.3L370.8,480L365.6,480.6L359.8,481.2L353.2,481L349.5,480.1L350,478.9L356,478.2L358.4,477.3L360.1,476.1L361.4,475L363,474L364.8,472.9L366.2,472.9L370.4,472.3ZM163.3,460.3L166.9,460.7L170.2,460.2L168.6,461.2L166,461.9L162.2,461.7L159.4,460.7L160,459.8ZM151.2,460.2L155.5,461.3L153.8,461.2L150.2,460.9L146.4,460.2L148.5,459.6ZM225.1,455.9L228.1,456.3L231.1,456L232.8,457.6L230.6,457.3L227.2,457.4L223.8,457.3L220,457.5L217.2,457L215.8,455.8L217.5,455.3L221,455.7ZM309.9,453.2L310.2,454.5L309.7,455.5L308.9,456.6L305.7,457L302.6,457.5L298.9,457.5L300.3,456.4L297,456.7L293.9,457.1L291.8,456.3L291.6,455.2L294.7,454.1L296.6,453.8L299.8,453.9L300.6,452.4L300.8,451.4L300.7,449.2L302.3,447.9L304.9,447.4L306.3,448.5L307,449.5L308.2,450.8L309.1,452ZM0,491.4L0,491.4L0,491.4L0.2,491.5L2.6,489.8L7.6,490.7L7.9,490.6L8.7,490.4L9.7,490.1L10.5,489.8L10.9,489.7L11.3,489.7L11.6,489.8L15.6,490.9L19.1,489.8L19.8,489.6L27.9,489.1L30.6,489.8L31.9,490.1L36.1,491L43.9,491.7L50.2,492.6L60.9,493.3L68.9,492.5L80.7,493L87.4,493.9L94.8,493.1L102.5,492.3L103.1,491L92.1,490.9L83.2,490.3L80.8,489.2L73.4,488.6L73.9,487.3L74.9,486.2L75.9,485.2L75.4,484L70.8,483.2L68.6,482.3L64.3,481.4L71.1,481.6L77.5,481.1L81.5,482L86.5,481.2L91.1,480.2L93.3,479.3L92.3,478.1L88.7,477.4L84.6,476.6L78.9,476.4L73.9,476L68.5,475.7L66.7,474.7L63.1,473.8L61,472.9L60.1,469.7L61.5,470L64,470.8L68.5,470.6L72.9,470.2L75.2,471.4L79.6,471.1L83.3,470.5L86.8,469.7L90,468.8L94.2,468.5L94,467.5L93.1,466.5L93.9,465.5L97.5,465L99.1,465.9L103.4,465.4L106.6,464.7L110.5,464.6L114.3,464.4L118,463.7L121,463.1L124.4,462.5L126.6,462.7L128.5,462.9L132.6,462.5L136.3,463L140.1,462.9L143.8,462.6L147.5,462.8L151.7,463.1L155.5,463L159.6,463.1L163.7,463.1L167.5,463L170.3,462.2L173.7,461.7L177.2,462.3L180.5,461.9L183.5,460.9L185.3,461.7L186.3,462.7L188.1,463.7L190.9,462.8L194.3,463.9L198,464.2L201.2,465L205.1,464.8L208.7,464.3L212.9,464.4L216.6,464.8L220.4,465.3L221.9,464.1L220.1,463.2L218.7,462.2L215.2,462L213.6,460.9L213,459.9L212,457.8L214.1,458.2L217.8,458.4L221.4,458.2L224.6,458.6L227.5,459.5L228.6,460.4L232.4,460.6L236,460.2L239.8,459.7L243.2,459.3L246.1,460L249.8,459.8L252.1,457.7L254.4,458.9L257.6,459.4L261.1,459.1L263.4,460.2L267,460.3L270.4,460.7L273.7,461.3L275.9,460.2L277,459.2L279.7,460.3L283.5,460.1L286.4,460.7L288.3,461.6L292,461.3L294.9,460.7L297.7,460L301.1,459.6L305,459.3L308.5,458.9L311.2,458.3L312.9,457.4L313.5,456.2L313.2,455.1L312.3,454L311.3,452.9L310.5,451.8L309.8,450.9L309.6,449.8L309.9,448.7L311.2,447.6L312.3,446.5L312.7,445.4L312.2,444.2L311.8,443.1L313.2,441.9L314.7,441.1L316.5,440L318.4,439.2L320.6,438.3L321.7,437.1L323.3,436.4L325,435.7L327.7,435.5L329.4,434.6L331.4,434.1L333.6,433.8L335.7,433.1L337.2,432.2L339.4,431.9L341,432.6L340,433.5L337.2,434.3L336,434.9L333.9,434.5L331.6,434.7L329.7,435.4L327.7,436.1L326.4,436.9L326,438L326.1,439L327.4,440L325.5,440.6L322.9,440.8L321.4,441.8L319.8,442.6L318,443.8L317.6,444.9L318.6,446L320,446.9L322.3,447.5L324.5,448.4L325.6,449.5L326.2,450.5L327,451.6L328.3,452.5L329.1,453.6L329.5,456.1L330.3,457.2L330.5,458.3L331.4,459.3L331,460.8L329.5,462L327.9,462.9L324.2,463.3L322.9,464.2L321.2,465.2L317.1,466.2L313.4,466.6L309.9,467.2L306.1,467.8L303.9,469L299.4,469.1L294.5,469L290.1,469.2L285.4,469.2L286.3,470.3L290.6,470.8L293.7,471.5L295.4,472.5L292.3,473.4L287.5,473.1L283.5,473.8L283.4,475L283.3,476.1L286.5,477L287.1,478L290.7,479.1L296.5,479.5L301.5,480.3L305.5,481.1L310.6,482L317.5,482.4L324.3,483.2L329,484L334.2,484.9L336.9,486.2L338.3,487.3L341.6,486.3L346.2,485.5L351.1,484.6L356.8,483.9L361.8,483.1L368.7,483.1L375.5,483.5L381.1,484.1L382.9,482.9L386.7,482.1L393.8,482L399.3,481.5L404.5,480.8L410.3,480.5L416.4,480L420.7,479.3L418.7,478.3L417.5,477.3L417.5,476.3L412.2,476.4L406.4,476.8L401,476.8L400.2,475.8L400.6,473.7L401.9,473.1L405.8,472.5L410.5,471.8L413.9,471L417.3,470.2L419.8,469.1L423.6,468.6L427.3,468.2L429.2,468L433.5,467.9L437.6,467.5L441,467L444.4,466.3L447.5,465.7L451.3,464.8L453.8,463.9L456.4,463.1L457.2,462L454.3,461.3L455.2,460.2L457.1,459.3L460,458.8L463,458.1L465.9,457.2L468,456.1L469.4,454.8L471.4,454.1L474.7,454.2L476.1,455.2L479.4,455.3L479.5,454.2L480.9,453.1L483.9,453.4L484.6,454.5L487.9,454.6L491.5,454.1L495,453.8L498.2,454L499.4,455.1L502.4,454.2L505.2,453.7L508.4,453.3L511.5,452.9L514.3,452.3L517.4,451.8L519.8,451.2L521.5,450.3L523.6,451L526.5,450.6L528.5,451.9L530,452.9L533.2,452.3L534.5,451.2L537.3,450.5L540.9,450.6L542,451.7L544.3,450.6L547.3,450.3L550.6,450.2L553.5,450.3L556.6,450.6L559.6,450.7L560.9,451.7L562.7,452.5L565.7,452L569,451.9L572.2,451.9L575.3,451.8L578,451.5L581,451.1L583.4,450.4L586,449.9L588.9,449.6L591,448.8L592.5,447.3L594.1,446.4L597,446.8L598.1,447.8L600.4,448.5L603.3,448.2L605.3,449.2L607.4,449.9L610.2,449.3L611.2,448.1L613.7,447.6L616.6,446.7L619.3,446.3L622.5,445.7L624.7,445.1L627,444.5L629.2,443.9L631.8,444.2L634.3,443.2L636.1,442.5L638.7,442.5L641,441.9L641.5,440.9L643.9,440.1L646.1,439.6L648.9,439.2L651.5,438.9L653.9,439.1L656.5,439.4L658.8,440.1L659,441.3L661.5,442.3L663.2,443L666.5,443.3L668.3,444.1L670.6,444.9L673.3,445L675.5,444.5L677.9,443.3L680.5,443.9L683.3,444.3L685.9,444.6L688.6,444.8L691.4,444.8L693.6,447.7L693.5,448.4L693.2,449.7L690.5,450.4L688.4,451.4L688.7,452.5L691.8,452.4L691.5,453.5L690.1,454.6L688.7,455.7L690.9,456.6L694.1,456.8L697.3,456.4L698.8,455.3L699.7,454.2L701.3,453.4L703,452.5L703.7,451.6L705.2,450.2L706.9,449.9L710.1,449.8L712.8,449.5L715.7,449.1L717,448L717.9,446.9L719.8,445.9L722.5,445.2L724.8,444.7L726.3,443.7L727.9,443.2L729.9,442.8L732.7,443.1L735.2,442.8L737.9,442.5L741,442.6L743,441.9L744.4,440L745.4,440.8L746.7,442.1L749.1,442.6L751.7,442.9L754.4,442.5L757.2,442.7L759.9,442.8L761.6,442.5L763.9,442.7L766.1,443.3L768.6,442.9L771.6,442.9L774.1,442.5L777,442.9L778.8,442L780.3,441.1L782.2,440.3L785.6,438.2L787.4,438.6L789.6,439.4L791.4,440.4L794.9,442L797.7,442.1L800.2,442.1L803.2,441.8L806.2,441.4L808.5,440.6L810.4,439.8L813.5,439.7L815.6,439.1L817.7,439.6L819.2,440.5L821.1,441.4L824.2,441.3L826.1,442L829.4,442.7L832.9,443L835.7,442.7L837.9,441.9L839.8,441L842.3,440.8L844.8,441.2L847.7,441.4L850.3,441L852.8,441L855.2,441.3L857.8,441.6L860.3,441.1L863.3,440.6L866.1,440.5L869.3,440.5L871.8,440.2L874.3,440L875.1,438.7L875.2,437.5L876.9,438.3L877.4,439.5L878.3,440.7L879.5,441.6L881.8,442.1L885,441.9L888.6,441.9L891.1,441.7L894.8,441.7L897.4,441.7L901,441.8L904.1,442L906.1,442.9L905.6,443.9L907.3,444.7L910.3,445.4L913.4,446.1L917,446.6L920.8,447L923.6,447.4L926.8,447.5L928.6,446.6L931,447.3L933.1,448.2L935.6,448.8L939,449.1L942.2,449.4L943.5,450.5L946.7,451.2L948.8,452.2L951.9,452.6L955.1,452.5L958.1,452.7L961.4,452.7L964.7,452.9L967.8,453.3L970.7,453.9L973.6,454.5L975.6,455.3L975.2,456.4L973.8,457.3L972.5,458.6L971.5,459.6L970.2,460.7L966.6,461.1L965,462.1L961.4,462.7L960.1,463.8L958.2,464.8L956.2,465.7L955.1,466.9L954.4,467.9L954.1,469.1L954.1,470.2L955.7,471.3L956.3,472.3L957.6,473.3L962.8,473.7L963.9,474.9L958.9,475.3L954.6,475.9L949.3,476L947,477.6L946.5,478.9L945.3,479.9L943.9,481L947.6,481.9L949,483L951.4,484.1L954.7,485L958.6,485.9L962.8,486.7L969.1,487.6L970.6,489L978.6,489.6L979.1,489.8L981.2,490.6L988.8,489.9L995.2,490.8L1000,491.4L1000,506.1L500,506.1L0,506.1ZM311.8,405.7L315.4,407.4L319.3,408.1L318.1,409.4L315.4,409.6L314,408.6L313.1,409.7L310.7,410.6L307.7,410.3L305.7,409.4L302.8,409L299.3,407.5L296.4,406L292.6,402.9L294.9,403.5L298.8,405.3L302.5,406.3L303.9,405L304.8,403.1L307.4,402L309.4,402.3L310.4,403.6ZM337.4,398.1L339.6,399.3L338.8,400.3L335,401.1L333.8,400.1L331.4,401.4L330,400.1L333.3,398.5L335.7,399.2ZM695.2,394.2L691,394.4L690.9,392.9L691.3,391.7L691.5,391.2L693.3,392.1L695.9,392.4L696,392.9ZM903.9,369.4L906.6,370.4L908.1,370L910.2,369.5L911.9,369.7L912.1,373L911.2,373.9L910.9,376.1L909.9,375.4L908,377.3L907.4,377.2L905.7,377.1L904,374.7L903.6,372.9L902,370.5L902.1,369.2ZM980.6,369.8L981.2,370.9L983.2,369.8L984,371L984,372.1L983,373.4L981.2,375.5L979.7,376.6L980.8,377.9L978.6,378L976.3,379L975.5,380.8L973.9,383.6L971.7,384.9L970.4,385.7L967.8,385.6L966,384.7L963,384.5L962.5,383.5L964,381.4L967.5,378.7L969.3,378.2L971.3,377.1L973.7,375.6L975.3,374.2L976.6,372.1L977.6,371.4L978,369.9L980,368.6ZM985,356.5L987,359.5L987.1,357.6L988.4,358.3L988.8,360.4L991,361.3L992.9,361.6L994.5,360.5L995.9,360.8L995.2,363.3L994.4,364.9L992.2,364.9L991.5,365.7L991.8,366.9L991.3,367.4L990.3,368.9L988.9,370.8L986.8,371.9L986.3,371.2L985.1,370.8L986.7,368.5L985.8,367L982.8,365.9L982.9,364.9L984.9,363.9L985.4,361.7L985.3,359.9L984.1,358.1L984.2,357.6L982.9,356.5L980.7,354L979.5,352L980.6,351.8L982.1,353.4L984.2,354.1ZM964.2,317.7L963.2,318.3L961.6,317.6L959.6,316.3L957.9,314.9L956,312.9L955.6,312L956.8,312L958.4,312.9L959.6,313.9L960.5,314.7L962.8,316.4ZM995.5,304.3L996.4,305.1L996,306.5L994.3,306.9L992.7,306.6L992.5,305.3L993.5,304.4L994.8,304.7ZM1000,302.1L998.2,302.8L996.5,303.4L996.1,302.3L997.5,301.8L998.4,301.6L1000,300.7L1000,302.1ZM0,300.7L0,300.7L0.6,300.6L0.2,301.9L0,302.1L0,302.1L0,302.1L0,300.7ZM966.2,301.9L965.3,302.2L964.4,301L964.5,300.3ZM964.2,297.6L964.6,299.8L963.9,299.5L963.3,299.6L962.9,298.9L962.9,296.7ZM639,293.8L639.5,297.1L640.2,298.4L639.9,299.7L639.4,300.6L638.5,298.9L638,299.7L638.5,301.8L638.3,303L637.5,303.6L637.3,306L636.2,309.2L634.9,313L633.1,318.3L632.1,322.2L630.8,325.4L628.6,326L626.1,327.2L624.5,326.5L622.3,325.5L621.6,324.1L621.4,321.6L620.4,319.4L620.1,317.4L620.6,315.4L621.9,314.9L621.9,314L623.3,311.9L623.5,310.1L622.9,308.8L622.3,307L622.1,304.5L623.1,302.9L623.5,301.2L624.8,301.1L626.4,300.5L627.4,300L628.6,299.9L630.2,298.4L632.5,296.7L633.3,295.3L633,294.1L634.1,294.4L635.7,292.5L635.7,290.8L636.7,289.6L637.6,290.8L638.4,291.9ZM898.8,294.3L899.8,296.5L901.6,295.5L902.5,296.7L903.8,297.7L903.5,299L904.1,301.3L904.5,302.7L905.2,303.1L906,305.4L905.7,306.9L906.6,308.8L909.6,310.2L911.6,311.5L913.5,312.8L913.1,313.4L914.7,315.2L915.8,318.2L916.9,317.6L918,318.8L918.7,318.3L919.2,321.3L921.1,323L922.4,324.1L924.6,326.3L925.4,328.5L925.4,330.1L925.3,331.8L926.6,334.2L926.4,336.7L925.9,337.9L925.2,340.4L925.2,342L924.7,344L923.5,346.5L921.4,347.9L920.4,350L919.5,351.4L918.6,353.8L917.6,355.2L916.9,357.3L916.5,359.2L916.7,360.1L915.1,361L912,361.1L909.4,362.3L908.1,363.4L906.4,364.5L904.1,363.3L902.4,362.8L902.9,361.4L901.3,361.9L898.9,363.9L896.5,363.2L894.9,362.7L893.3,362.5L890.7,361.7L888.9,360L888.3,357.9L887.7,356.5L886.3,355.4L883.7,355L884.6,353.7L883.9,351.6L882.5,353.5L880.1,354.1L881.5,352.5L882,350.9L883,349.6L882.8,347.5L880.5,349.9L878.8,350.8L877.7,353L875.6,351.9L875.7,350.4L873.9,348.4L872.5,347.4L873,346.7L869.4,345L867.5,345L864.8,343.6L859.8,343.9L856.2,344.9L853.1,345.8L850.4,345.6L847.5,347L845.1,347.7L844.5,349.1L843.5,350.2L841.1,350.3L839.4,350.6L836.9,350.1L834.9,350.4L833,350.5L831.4,352L830.6,351.8L829.2,352.6L827.8,353.5L825.8,353.4L824,353.4L821,351.6L819.5,351.1L819.6,349.5L821,349.1L821.4,348.5L821.3,347.5L821.7,345.6L821.4,343.9L819.9,341.1L819.4,339.5L819.6,337.9L818.4,336.1L818.4,335.3L817.1,334.2L816.8,332L815.2,329.8L814.8,328.7L816,329.9L815.1,327.3L816.5,328.1L817.3,329.2L817.3,327.7L815.9,325.6L815.6,324.7L815,323.8L815.3,322.2L815.8,321.6L816.2,320.2L815.9,318.5L817.1,316.5L817.3,318.7L818.5,316.8L820.7,315.8L822.1,314.6L824.2,313.6L825.5,313.4L826.2,313.7L828.4,312.7L830.1,312.4L830.5,311.8L831.3,311.5L832.8,311.6L835.7,310.8L837.2,309.6L837.9,308.1L839.6,306.7L839.7,305.6L839.8,304L841.7,301.7L842.9,304.1L844.1,303.5L843.1,302.2L843.9,300.9L845.2,301.5L845.5,299.4L847,298L847.7,296.9L849.1,296.4L849.1,295.6L850.3,296L850.4,295.3L851.6,294.9L853,294.5L855,295.8L856.6,297.4L858.3,297.4L860.1,297.7L859.5,296.2L860.8,293.9L862.1,293.2L861.6,292.5L862.8,290.9L864.5,290L865.9,290.3L868.3,289.8L868.2,288.3L866.2,287.4L867.7,287L869.5,287.7L871,288.9L873.3,289.6L874.1,289.3L875.8,290.1L877.4,289.3L878.5,289.6L879.1,289L880.4,290.4L879.7,291.9L878.6,293L877.7,293.1L878,294.2L877.2,295.6L876.2,297L876.4,297.8L878.6,299.3L880.7,300.2L882.2,301.2L884.2,302.8L885,302.8L886.4,303.5L886.8,304.4L889.5,305.3L891.3,304.4L891.9,302.9L892.4,301.6L892.8,300.1L893.6,297.9L893.2,296.6L893.4,295.8L893.1,294.2L893.5,292.1L894,291.5L893.6,290.6L894.2,289.1L894.8,287.6L894.8,286.8L895.9,285.7L896.7,287.1L896.8,288.8L897.5,289.2L897.7,290.4L898.7,291.8L898.9,293.3ZM950.3,285.2L951.1,286.2L949.2,286.2L948.1,284.5L949.8,285.1ZM835.3,284.6L834.1,284.6L830.5,282.7L833.1,282.1L834.5,283L835.5,283.8ZM946.8,283.5L945.7,283.6L944,283.3L943.4,282.9L943.6,281.8L945.4,282.2L946.4,282.8ZM949.1,282.8L948.7,283.3L946.6,280.9L946.1,279.2L947,279.2L948,281.4ZM845.7,284.3L843.3,284.9L842.9,284.6L843.2,283.6L844.4,281.9L847.1,280.8L847.5,280.2L849.8,279.5L851.8,279.4L852.7,279.1L853.7,279.4L852.7,280.2L849.8,281.4L847.5,282.2ZM827.5,278.6L828.5,279.3L830.2,279.1L830.9,280.3L827.7,280.9L825.8,281.2L824.3,281.2L825.2,279.6L826.8,279.6ZM841.4,278.6L841,280.1L836.8,280.9L833.1,280.6L833.1,279.6L835.3,279L837.1,279.8L838.9,279.6ZM944.1,279.3L944.2,279.8L942,278.6L940.5,277.7L939.5,276.7L939.9,276.4L941.2,277.1L943.4,278.4ZM937.6,276.5L937,276.7L935.8,276L934.7,274.9L934.8,274.4L936.5,275.6ZM801.7,274.9L807.1,275.2L807.7,274.1L812.8,275.4L813.8,277.2L818,277.7L821.4,279.4L818.2,280.4L815.2,279.3L812.7,279.4L809.8,279.2L807.2,278.7L804,277.6L801.9,277.3L800.8,277.7L795.7,276.5L795.2,275.3L792.7,275.1L794.6,272.5L798,272.7L800.2,273.7L801.3,274ZM874.2,273.4L872.8,275.3L872.5,273.2L873,272.2L873.6,271.2L874.2,272ZM933,275.1L932.2,275.3L931,274.3L929.8,272.5L929.2,270.4L929.6,270.1L929.9,270.9L930.7,271.6L932.1,273.3L933.4,274.3ZM922.2,271.3L920.7,271.6L920.3,272.3L918.8,273L917.3,273.7L915.9,273.7L913.6,272.9L912,272.1L912.2,271.2L914.7,271.6L916.2,271.4L916.7,270.1L917.1,270L917.3,271.5L918.9,271.3L919.7,270.3L921.2,269.3L920.9,267.7L922.6,267.6L923.2,268.1L923.1,269.6ZM853.5,265.7L852.4,266.6L850.5,266.1L850,264.9L852.8,264.8ZM862.4,264.7L863.4,266.8L861.1,265.7L858.8,265.5L857.2,265.6L855.3,265.5L855.9,264L859.4,263.9ZM925.4,268.6L924.5,269.3L924,267.7L923.3,266.6L922.1,265.7L920.5,264.5L918.5,263.7L919.3,263.1L920.8,263.8L921.7,264.4L922.9,265.1L924,266.3L925.1,267.2ZM872.6,259.3L873.4,263.8L876.3,265.5L878.6,262.5L881.8,260.8L884.2,260.8L886.6,261.8L888.7,262.8L891.7,263.3L896.5,265.2L901.6,266.8L903.5,268.3L905.1,269.7L905.5,271.3L910.1,273L910.8,274.5L908.2,274.8L908.9,276.6L911.3,278.5L913.1,281.4L914.7,281.3L914.6,282.5L916.8,283L915.9,283.5L918.9,284.7L918.6,285.5L916.7,285.7L916.1,285L913.7,284.7L910.9,284.3L908.7,282.5L907.1,281L905.7,278.5L902.1,277.3L899.7,278.1L898,279L898.4,281.1L896.2,282L894.6,281.6L891.8,281.4L889.3,279.2L886.5,278.6L885.8,279.4L882.3,279.5L883.4,277.2L885.2,276.4L884.5,273.4L883.1,271.1L877.7,268.7L875.5,268.5L871.3,265.9L870.5,267.3L869.4,267.5L868.8,266.5L868.8,265.3L866.6,263.9L869.6,262.9L871.6,263L871.4,262.3L867.3,262.3L866.2,260.6L863.7,260.1L862.6,258.7L866.3,258L867.7,257.1L872.2,258.3ZM847.9,252.2L845.7,254.9L843.6,255.5L840.9,254.9L836.3,255.1L833.8,255.5L833.4,257.6L835.9,260L837.4,258.8L842.6,257.8L842.4,259.1L841.2,258.7L840,260.3L837.5,261.4L840.1,265L839.6,265.9L842.1,269.1L842.1,270.9L840.6,271.8L839.5,270.8L840.9,268.5L838.2,269.6L837.5,268.8L837.8,267.7L835.8,266.1L836,263.4L834.2,264.3L834.4,267.5L834.5,271.5L832.8,271.9L831.6,271.1L832.4,268.5L831.9,265.8L830.8,265.8L829.9,263.9L831.1,262.1L831.5,259.9L832.8,255.7L833.4,254.5L835.8,252.5L838,253.3L841.5,253.7L844.7,253.6L847.4,251.5ZM857.5,253L857.3,255.4L855.9,255.1L855.5,256.8L856.6,258.3L855.8,258.6L854.7,256.9L853.9,253.3L854.4,251.1L855.4,250.1L855.6,251.6L857.2,251.8ZM793.9,272.4L790.9,272.4L788.5,270.1L785,267.8L783.8,266.2L781.7,263.9L780.3,261.8L778.2,257.9L775.7,255.6L774.9,253.2L773.9,251L771.4,249.3L769.9,246.9L767.8,245.4L764.9,242.3L764.7,240.9L766.5,241L770.8,241.5L773.2,244.3L775.4,246.1L776.9,247.3L779.6,250.3L782.4,250.3L784.7,252.2L786.3,254.6L788.4,255.8L787.3,258.1L788.9,259.1L789.9,259.1L790.4,261.1L791.4,262.6L793.4,262.9L794.7,264.6L794,268.1ZM827.4,251L830.5,253.6L827.3,253.9L826.3,255.8L826.4,258.3L823.8,260.2L823.7,263L822.6,267.3L822.2,266.3L819.1,267.5L818,265.8L816,265.7L814.6,264.8L811.3,265.8L810.3,264.4L808.5,264.6L806.2,264.3L805.7,260.5L804.4,259.8L803,257.4L802.6,255L803,252.4L804.6,250.5L806.7,251.5L808.8,251L809.4,248.6L810.5,248.1L813.9,247.5L815.9,245.3L817.2,243.5L818.3,242.5L820.7,241L822.8,239L824.2,236.9L825.4,236.9L826.8,238.3L826.9,239.5L828.7,240.3L831.1,241.1L830.9,242.2L829,242.3L829.5,243.7L827.4,244.6L825.9,247.1L827.9,249.8ZM851,232.7L851.3,234.6L851.5,236.1L850.5,238.7L849.5,235.9L848.2,237.3L849.1,239.3L848.3,240.6L845.1,239L844.3,237L845.1,235.7L843.4,234.4L842.5,235.5L841.2,235.4L839.1,236.9L838.7,236.1L839.8,233.8L841.5,233L843,232L844,233.2L846.1,232.5L846.6,231.2L848.5,231.1L848.4,229L850.6,230.3L850.8,231.7ZM725.6,238.9L723.2,239.5L721.9,237.3L721.4,233.3L722.6,228.8L724.6,230.4L725.8,232.3L727.2,235.2L726.8,238.1ZM330.7,228L328.4,228.3L327.9,228.1L328.7,227.3L328.7,226.2L330.3,225.9L330.8,226ZM844.4,227.6L843.4,228.5L842.5,230.2L841.7,231.1L839.9,229.1L840.5,228.4L841.2,227.6L841.5,225.9L843,225.7L842.6,227.6L844.7,224.9ZM829.2,230.2L825.5,232.9L826.8,230.9L828.8,229.2L830.5,227.3L832,224.5L832.5,226.8L830.6,228.3ZM838.6,223.1L840.2,223.9L842,223.9L841.9,225.1L840.7,226.3L838.9,227.1L838.8,225.8L839,224.4ZM848.6,222.3L849.4,225.4L847.3,224.7L847.3,225.6L848,227.3L846.7,228L846.6,226L845.7,225.9L845.3,224.2L846.9,224.4L846.9,223.3L845.2,221.2L847.8,221.3ZM837.6,219.8L836.8,222.2L835.6,220.8L834.2,218.7L836.6,218.8ZM837,204.7L838.7,205.5L839.6,204.8L839.8,205.5L839.4,206.6L840.3,208.6L839.6,210.9L837.9,211.9L837.5,214.1L838.1,216.3L839.6,216.6L840.8,216.3L844.3,217.8L844,219.3L844.9,220L844.7,221.3L842.5,219.9L841.5,218.5L840.8,219.5L839,217.8L836.5,218.2L835.1,217.6L835.2,216.5L836.1,215.8L835.3,215.1L834.9,216.1L833.5,214.5L833.1,213.3L833,210.7L834.1,211.6L834.4,207.2L835.3,204.7ZM317.8,205.5L317.1,206.2L315,206.2L313.4,206.3L313.2,205.1L313.6,204.7L315.9,204.7L317.3,204.9ZM286.4,206.5L285.5,206.9L284,206.5L282.4,205.5L282.7,204.8L283.9,204.7L284.5,204.7L286.4,205L287.9,205.7L288.3,206.4ZM298.4,200.9L300.8,201.4L301.1,200.9L303.3,200.9L305,201.6L305.7,201.5L306.2,202.5L307.7,202.5L307.6,203.3L308.9,203.4L310.2,204.4L309.2,205.5L307.9,204.9L306.6,205.1L305.7,204.9L305.2,205.4L304.1,205.6L303.7,204.9L302.8,205.3L301.7,207.2L301,206.8L300.8,206L299,205.5L297.7,205.7L296,205.5L294.7,206L293.2,205.2L293.4,204.3L296,204.7L298.1,204.9L299.1,204.3L297.8,203.1L297.8,202L296.1,201.6L296.7,200.8ZM806.5,204.2L804.1,205.6L801.8,204.7L801.7,202.3L803.1,201.1L806.1,200.3L807.7,200.3L808.4,201.4L807.1,202.6ZM67.9,203.1L67.5,203.6L66.8,203.2L66.9,202.4L66.5,201.4L66.6,201.1L67.1,200.6L66.9,200.1L67.1,199.8L67.3,199.9L68.3,200.3L68.8,200.6L69.3,200.9L70,201.9L69.9,202.1L68.8,202.7ZM66.5,198.8L65.5,199L65,198.4L64.7,198.2L64.7,198L65,197.7L66,198L66.7,198.4ZM64.6,197.3L64.5,197.6L63,197.5L63.2,197.2ZM62.1,196.9L61.9,197L61.7,197L60.8,196.9L60.4,196.3L60.3,196.2L61,195.8L61.3,196ZM57.4,195.1L57,195.3L56.1,194.8L56.3,194.6L56.7,194.3L57.3,194.4ZM278.7,192.9L279.8,193.9L282.4,193.6L283.4,194.2L285.7,195.9L287.4,197.2L288.4,197.2L290,197.7L289.8,198.5L291.9,198.6L294,199.8L293.6,200.4L291.8,200.8L289.9,200.9L288,200.7L284,201L285.9,199.4L284.7,198.7L283,198.5L282,197.7L281.3,196.1L279.8,196.2L277.2,195.5L276.3,194.9L272.7,194.5L271.8,193.9L272.8,193.2L270.1,193.1L268.1,194.5L266.9,194.6L266.5,195.2L265.1,195.6L264,195.3L265.4,194.4L266,193.4L267.3,192.8L268.7,192.3L270.8,192L271.5,191.7L273.9,191.9L276.1,191.9ZM284.6,190.1L283.9,190.3L283.2,188.7L282.2,187.8L282.8,186.1L283.6,186.2L284.6,188.5ZM836.6,192.8L835.4,195.1L833.9,192.7L833.6,190.7L835.3,187.9L837.5,185.8L838.8,186.7L838.3,188.4ZM283.8,182.3L280.8,182.7L280.6,181.7L281.9,181.5L283.8,181.6ZM286.1,182.2L285.6,184.2L285.1,183.9L285.2,182.4L283.9,181.3L283.9,181ZM874,161.3L874.3,162.2L872.8,163.9L871.6,163L870.2,163.6L869.5,165.3L867.7,164.5L867.7,163.2L869.2,161.5L870.8,161.8L872,160.7ZM596,157L594.2,158.2L594.4,158.7L594.5,159L591.6,160.1L590.2,159.7L589.6,158.6L590.9,158.5L591.1,158.5L591.5,157.8L593.5,157.9ZM565.8,156.9L567.4,157.9L569.5,157.7L571.6,157.9L571.5,158.4L573,158.1L572.7,158.9L568.7,159.1L568.7,158.7L565.3,158.1ZM543.1,149.9L542.1,152.1L542.5,153L541.9,154.4L539.8,153.3L538.4,153L534.5,151.6L534.9,150.2L538.2,150.5L541,150.2ZM525.6,141.6L527.2,143.6L526.9,147.3L525.6,147.1L524.5,148L523.4,147.3L523.3,143.9L522.7,142.4L524.2,142.5ZM891.6,152.9L890.6,155.2L891,156.5L889.6,158.5L886,159.8L881.2,160L877.2,163.2L875.3,162.1L875.2,160L870.4,160.6L867.1,161.9L863.8,162L866.7,164L864.8,168.7L863,169.9L861.7,168.8L862.4,166.3L860.6,165.5L859.5,163.6L862.1,162.8L863.5,161L866.3,159.6L868.4,157.7L873.9,156.9L876.9,157.4L879.8,152.5L881.6,153.8L885.7,151L887.3,150L889,146.6L888.6,143.4L889.7,141.7L892.7,141.2L894.2,145L894.1,147.3L891.6,150.1ZM526.6,139L525.6,141.2L524.4,140.6L523.7,138.7L524.3,137.7L526.1,136.6ZM899.7,133.4L901.7,134L903.7,132.8L904.3,135.9L900.2,136.7L897.7,139.5L893.4,137.6L891.8,140.6L888.8,140.6L888.4,137.9L889.8,135.7L892.7,135.6L893.5,131.7L894.4,129.6L897.6,132.5ZM323.2,126.8L325.2,127.2L327.7,127.1L326.4,128.2L325.4,128.4L321.8,127.2L321.1,126.3L322.2,125.5ZM328.3,119.7L327,119.8L323.4,118.9L320.8,117.6L321.7,117.3L325.4,118L328.2,119.2ZM156.9,121.4L155.5,121.7L151,120.5L150.1,119.5L147.6,118.5L147.1,117.7L144.3,117.2L143.2,115.7L143.5,115.1L146.4,115.7L148.1,116.1L150.7,116.4L151.6,117.4L153,118.7L155.8,119.8ZM344.1,115.3L342.2,117.7L344,116.8L345.9,117.4L344.9,118.4L347.4,119.1L348.7,118.5L351.5,119.3L350.6,121.3L352.5,120.9L352.9,122.3L353.8,124.1L352.6,126.5L351.3,126.6L349.5,126.1L350.1,123.8L349.3,123.5L346.1,125.9L344.5,125.8L346.4,124.5L343.7,123.8L340.8,124L335.4,123.9L334.9,123.1L336.7,122.1L335.5,121.3L337.8,119.7L340.7,115.2L342.4,113.6L344.8,112.7L346.1,112.8L345.6,113.6ZM131.4,106L134,105.8L133.2,108.9L135.6,111.2L134.5,111.2L132.8,109.9L131.8,108.6L130.4,107.7L129.9,106.5L130.1,105.6ZM899,115.1L901.8,120.1L897.7,119.1L896,123.2L898.7,126L898.6,127.9L896.5,126.3L894.7,128.4L894.2,126.1L894.5,123.4L894.2,120.4L894.8,118.3L894.9,114.6L893.3,111.8L893.6,108L896.1,106.8L895,105.5L896.3,105.1L897,106.9L897.9,109.6L897.9,112.3ZM481.1,110.9L476.2,112.6L472.3,112.2L474.5,109.3L473.1,106.4L476.9,104.3L479,103L481.3,102.9L484.3,104.6L482.8,106.5L483.2,108.5ZM535.2,101.6L533.6,103.9L530.7,102.3L530.3,101.2L534.4,100.2ZM75,97.5L72.2,98.5L70.8,97.8L70.4,96.5L72.9,95.5L74.4,95.1L76.2,95.3L77.4,96.1ZM491.7,93.2L488.7,96.2L491.5,95.9L494.6,95.9L493.8,98.1L491.3,100.6L494.2,100.8L496.9,104.4L498.8,104.8L500.5,108L501.3,109.1L504.7,109.6L504.3,111.4L502.9,112.2L504,113.6L501.5,115.1L497.8,115.1L493.1,115.8L491.8,115.3L490,116.6L487.4,116.3L485.4,117.3L484,116.8L488,113.9L490.5,113.3L486.2,112.8L485.4,111.7L488.3,110.8L486.8,109.3L487.3,107.5L491.4,107.8L491.8,106.2L489.9,104.4L486.5,103.9L485.9,103.2L486.9,101.9L486,101.2L484.5,102.5L484.3,99.8L482.9,98.4L483.9,95.5L486.1,93.2L488.3,93.5ZM40.1,89.7L38.4,90.1L36.5,89.6L34.9,88.9L37.6,88.4L39.8,88.6ZM279.8,83.4L278.7,84.9L277.5,84.7L276.8,83.8L276.9,83.7L278,82.8L279.1,82.9ZM272.5,81.9L269.3,83.4L267.3,83.4L266.7,82.6L268.8,81.3L272.6,81.4ZM23,78.9L24.7,79.5L26.4,79.2L28.7,79.9L31.4,80.3L31.2,80.6L29.1,81.2L27,80.6L25.9,80.1L23.5,80.2L22.8,80ZM263.4,73.7L264,74.9L265.4,74.5L267,75.3L270,76.2L273.2,77.1L273.5,78.4L275.5,78.2L277.5,79.1L275,80L270.7,79.3L269.1,78.1L266.4,79.5L262.4,81L261.5,79.3L257.7,79.6L260.1,78.2L260.5,76L261.4,73.5ZM459.7,71.5L459.1,73.3L462.2,75.2L458.6,77.3L450.6,79.2L448.2,79.7L444.5,79.3L436.8,78.4L439.5,77.2L433.5,75.9L438.4,75.3L438.3,74.5L432.4,73.9L434.3,72L438.5,71.6L442.8,73.5L447.1,72L450.6,72.8L455.1,71.3ZM289.3,69.6L286.1,69.7L285.5,68.4L286.6,66.8L289.2,66.4L291.4,67.2L291.4,68.4L291.1,68.8ZM636.4,141.4L637.8,143.4L639.1,143.5L640,144.3L637.7,144.5L637.2,146.7L636.7,147.6L635.7,148.3L635.8,149.7L636.7,151.7L639.3,152.3L641.2,153.7L645.2,154.2L649.5,153.4L649.8,152.8L649.3,150.8L649.7,147.9L647.5,147L648.2,145.1L646.4,144.9L647,142.6L649.6,143.2L652,142.4L650,140.7L649.2,139.1L647,139.8L646.7,141.8L645.8,140L645.7,139.4L646.4,138.2L645.8,137.2L642.6,136.3L641.4,133.8L639.8,133.1L639.7,132.2L642.4,132.5L642.5,130.4L644.9,130L647.3,130.4L647.8,127.7L647.3,126L644.6,126.1L642.2,125.4L639,126.6L636.4,127.2L635.1,128.9L632.4,129.3L629.7,132.2L632.2,134.8L631.9,136.7L635,140ZM1000,75.6L1000,75.6L996.4,76.8L992.8,76.6L995.3,78.1L997,80.4L998.2,81.2L998.6,82.3L997.9,83L992.7,82.4L984.9,84.5L982.4,84.9L978.2,86.8L974.2,88.5L973.1,89.8L969.2,87.9L961.9,90L960.7,89L958,90.2L954.3,89.8L953.4,91.6L950,94.3L950.1,95.4L953.3,96.1L952.9,100.1L950.4,100.2L949.2,102.5L950.3,103.7L945.5,105.2L944.5,108.3L940.4,109L939.5,111.8L935.5,114.4L934.5,112.5L933.3,108.4L931.8,102.3L933.1,98.4L935.4,96.8L935.6,95.5L939.9,94.8L944.9,91.3L949.6,88.5L954.6,86.3L956.9,82.4L953.5,82.6L951.8,84.9L944.8,87.9L942.5,84.5L935.3,85.5L928.4,90.1L930.7,91.8L924.5,92.5L920.2,92.8L920.4,90.8L916.1,90.4L912.6,91.8L904.1,91.3L895,92.1L886,97.5L875.3,104.1L879.7,104.4L881.1,106.2L883.8,106.8L885.6,105.4L888.6,105.6L892.6,108.6L892.7,111L890.5,113.8L890.3,117.1L889.1,121.5L884.9,125.6L883.9,127.5L880.2,130.7L876.4,133.9L874.6,135.6L870.9,137.2L869.2,137.2L867.4,135.9L863.7,137.9L863.3,138.8L862.2,138.7L861,139.6L860.2,140.6L860.3,142.5L858.9,143.2L858.4,143.7L857.3,144.5L855.5,144.9L854.3,145.7L854.2,146.9L853.8,147.2L855,147.6L856.5,148.9L858.9,152.1L859.6,153.9L859.6,157.1L858.6,158.7L856.1,159.2L853.8,160.3L851.3,160.6L851,159.1L851.6,157L850.3,154.1L852.4,153.6L850.5,151.3L849.1,150.7L848.8,151.2L848,151.5L847.9,150.9L847.2,150.7L846.4,150.3L847.2,149L847.8,148.7L847.6,148.2L848.3,146.7L848.1,146.2L846.5,145.9L845.2,145.2L841.3,146L839.3,147.3L836.3,148.1L837.7,146.8L837.2,145.7L839.4,143.8L837.9,142.4L835.5,143.4L832.3,145.3L830.6,147.1L827.9,147.2L826.5,148.5L827.9,150.4L830.2,150.8L830.3,152.1L832.5,152.9L835.6,150.9L838.1,152L839.9,152.1L840.3,153.5L836.4,154.3L835.1,155.8L832.4,157.2L831,159.1L834,160.7L835.1,163.4L836.7,165.9L838.6,168.1L838.6,170.1L836.8,170.9L837.5,172.4L839.1,173.2L838.7,175.5L838,177.7L836.5,178L834.4,181L832.2,184.6L829.6,187.9L825.8,190.5L821.9,192.8L818.8,193.1L817.1,194.4L816.1,193.5L814.6,194.9L810.7,196.2L807.7,196.7L806.8,199.6L805.2,199.8L804.5,197.8L805.2,196.7L801.4,195.8L800.1,196.2L796.4,198.6L794.1,201.2L793.5,203.2L795.6,206.1L798.2,209.7L800.7,211.4L802.4,213.7L803.7,218.8L803.3,223.7L801,225.5L797.8,227.3L795.6,229.6L792.1,232.2L791.1,230.4L791.9,228.6L789.8,227L787.5,226.6L786.4,225.1L785,222.3L782.5,221L780.1,221L780.5,218.9L778,218.9L777.8,221.9L776.3,226L775.4,228.4L775.6,230.4L777.4,230.5L778.6,233.1L779.1,235.5L780.6,237.1L782.3,237.4L783.7,238.8L784.4,239.1L786,240.8L787.2,242.6L787.3,244.5L787,245.8L787.3,246.7L787.5,248.4L788.5,249.1L789.6,251.6L789.5,252.5L787.6,252.7L784.9,250.6L781.6,248.4L781.3,247L779.7,245.2L779.3,242.9L778.3,241.4L778.6,239.3L778,238.2L776.9,237.1L776.4,235.7L775,234.1L773.6,232.8L773.2,234.5L772.6,232.9L772.9,231.2L773.8,228.5L773.5,226.5L774.3,224.3L773.4,222.7L773.6,219.7L772.5,218.2L771.6,214.9L771.1,211.4L769.9,209.1L768.1,210.5L764.9,212.5L763.4,212.2L761.6,211.6L762.6,208.1L762,205.5L759.8,202.3L760.2,201.3L758.5,201L756.6,198.7L755.8,197.2L755.6,195.8L755.1,194.5L753.9,192.9L751.4,192.8L751.6,193.9L750.8,195.5L749.6,194.9L749.2,195.4L748.4,195.1L747.3,194.8L746.9,195.9L745,195.8L741.6,196.4L741.8,198.5L740.3,200.1L736.3,202L733.2,205.3L731.1,207L728.3,208.8L728.3,210.1L726.9,210.8L724.4,211.8L723.1,211.9L722.3,214.1L722.9,217.7L723,220L721.8,222.6L721.8,227.3L720.4,227.5L719.1,229.6L720,230.5L717.4,231.3L716.5,233.2L715.4,234L712.8,231.4L711.5,227.5L710.4,224.7L709.4,223.4L708,220.7L707.3,217.2L706.8,215.5L704.3,211.7L703.1,206.3L702.3,202.8L702.3,199.4L701.7,196.8L697.7,198.4L695.7,198.1L692.1,194.8L693.5,193.7L692.6,192.7L689.4,190.3L687.3,189.6L686.5,187.6L684.4,185.5L679.2,186L674.7,186.1L670.8,186.5L665.6,185.6L662.6,185L659.4,184.6L658.3,181.2L656.9,180.7L654.8,181.2L652,182.6L648.6,181.6L645.8,179.5L643.1,178.7L641.3,176.1L639.2,172.4L637.7,172.8L635.9,171.9L634.9,173L633.3,172.8L633.8,174.1L633.6,174.7L634.5,176.8L635.6,179.2L636.9,179.8L637.4,180.8L639.3,182L639.5,183.1L639.2,184L639.6,185L640.4,185.8L640.7,186.7L641.1,187.3L641,185.3L641.7,183.9L642.5,183.6L643.3,184.4L643.4,186.1L642.7,187.7L643.3,188.8L643.8,188.6L643.9,189.4L646,189L648.3,189L650,189.1L651.9,187.2L654,185.4L655.8,183.7L656.6,182.8L656.9,183L656.6,184.2L656.3,184.7L656.7,186.9L657.9,188.8L659.5,189.8L661.5,190.1L663.1,190.6L664.4,192.2L665.1,193.2L666.1,193.5L666.1,194.1L665.1,195.8L664.7,196.6L663.5,197.5L662.5,199.4L661.2,199.2L660.6,199.9L660.2,201.3L660.5,203.1L660.3,203.5L659,203.5L657.2,204.5L657,205.9L656.3,206.5L654.6,206.4L653.5,207.1L653.5,208.3L652.2,209L650.7,208.8L648.8,209.7L647.5,209.9L645.5,210.6L645,211.8L644.9,212.8L642.1,214L637.7,215.3L635.2,217.2L634,217.4L633.2,217.2L631.5,218.4L629.8,218.9L627.4,219L626.7,219.2L626.1,219.9L625.4,220.1L625,220.8L623.6,220.8L622.7,221.1L620.8,221L620.1,219.4L620.1,217.9L619.7,217L619.1,215L618.3,213.9L618.9,213.7L618.6,212.4L619,211.9L618.8,210.7L618.5,209.5L617.6,208.7L617.4,207.6L616,206.6L614.5,204.2L613.7,202L611.8,200.1L610.6,199.6L608.7,197L608.4,195L608.5,193.4L606.9,190.3L605.6,189.2L604.1,188.7L603.2,187.1L603.4,186.4L602.6,185L601.8,184.4L600.7,182.3L599,180.1L597.6,178.2L596.2,178.2L596.6,176.6L596.8,175.7L597.1,174.6L597,174.2L596.2,175.3L595.6,177.4L594.9,178.8L594.2,179.3L593.3,178.4L592,177.2L590.1,173.2L589.8,173.4L590.9,176.4L592.6,179.2L594.7,183.5L595.8,185L596.7,186.6L599.1,189.6L598.6,190.1L598.7,191.9L601.9,194.4L602.4,195L603.3,197.7L602.7,198.2L603.1,201.1L604.1,204.4L605.2,205.1L606.7,206.1L608.3,209.3L609.1,211.9L610.6,213.2L614.4,215.9L615.9,217.4L617.4,219L618.3,220L619.7,220.8L620.3,221.7L620.2,222.8L618.7,223.5L619.8,224.3L620.8,224.8L621.3,225.9L622.5,227.1L623.9,227.1L626.5,226.4L629.6,226.1L632,225.2L633.4,225L634.4,224.5L636,224.4L636.9,224.4L638.1,223.9L639.6,223.7L640.9,222.7L642,222.7L642,223.5L641.8,225.1L641.8,226.6L641.2,227.6L640.4,230.6L639.1,233.7L637.4,237.2L635,241.3L632.6,244.4L629.3,248.2L626.6,250.4L622.4,253.2L619.8,255.3L616.8,258.7L616.1,260.1L615.5,260.8L613.6,261.9L612.9,263.1L611.8,263.3L611.4,265.2L610.6,266.3L610,268.2L608.9,269.1L607.6,272.5L607.8,274.1L609.6,275.1L609.6,275.8L608.9,277.5L609,278.4L608.9,279.7L609.8,281.4L611,284.2L612,284.8L612.4,286L612.3,288.8L612.7,291.2L612.8,295.6L613.3,296.9L612.4,298.9L611.4,300.8L609.6,302.6L607,303.6L603.9,305L600.8,307.9L599.7,308.5L597.8,310.4L596.6,311.1L596.4,313L597.7,315.2L598.3,316.8L598.3,317.6L598.8,317.5L598.7,320.2L598.3,321.5L598.9,322L598.5,323.1L597.3,324.1L595,325L591.7,326.5L590.5,327.6L590.7,328.7L591.4,328.9L591.2,330.4L590.5,332.4L590.2,334.7L589.5,336L587.6,337.4L587,337.8L585.8,339.2L585.1,340.6L583.5,342.6L580.3,345.5L578.4,347.1L576.3,348.4L573.4,349.5L572,349.6L571.6,350.4L569.9,350L568.5,350.5L565.5,350L563.9,350.3L562.7,350.2L559.8,351.3L557.5,351.7L555.8,352.8L554.5,352.8L553.3,351.8L552.4,351.8L551.2,350.5L551,350.9L550.7,350.2L550.7,348.6L549.8,346.7L550.7,346.2L550.6,344.1L548.8,341.5L547.4,339.1L547.4,339.1L545.4,335.5L543.3,333.4L542.3,331.4L541.6,328.7L541,326.6L540,322.4L540,319L539.6,317.5L538.5,316.4L537.1,314.1L535.6,310.8L535,309L532.8,306.3L532.6,304.2L532.3,302.4L532.7,300L533.7,297.4L533.8,296.2L534.7,293.7L535.4,292.6L537,290.8L537.9,289.6L538.2,287.5L538,285.9L537.2,284.9L536.4,283.2L535.8,281.6L535.9,281L536.8,279.9L535.9,277.2L535.4,275.4L534,273.6L534.2,273.1L533.8,272.2L533.1,270.1L530.8,267.2L528,264.4L526.1,262.1L524.4,259.2L524.5,258.3L525.1,257.4L525.8,255.4L526.4,253.3L525.8,252.9L526.8,249.8L527.2,247.6L526.1,245.7L524.9,245.3L524.3,244L523.6,243.6L523.6,242.9L520.7,243.9L519.7,243.7L518.6,244.3L516.4,244.3L514.9,242.5L514,240.5L512,238.7L509.9,238.7L507.5,238.7L505.2,239L502.9,239.6L498.6,241.3L497,242.2L494.5,243L492.1,242.2L490.8,242.3L488.9,241.7L487.1,241.8L483.8,242.2L481.9,243L479.1,244.1L478.6,244L477.8,244L475,242.7L472.5,240.6L470.1,239.1L468.2,237.3L467.5,237.1L465.5,235.9L464,234.4L463.5,233.4L463.2,231.4L462,229.7L460.9,228.6L460.2,228.3L459.5,227.7L459.2,226.5L458.8,225.9L458,225.4L456.5,224.3L455.3,224.1L454.7,223.3L454.7,222.9L453.9,222.3L453.7,221.7L453.2,219.6L453.6,218.3L452.4,216.2L451,215.2L452.3,214.7L453.6,212.7L454.3,211.3L454,209.8L454.8,208.4L455.1,205.8L454.8,203.1L454.5,201.7L454.8,200.3L454.1,199L452.6,197.8L452.7,196.6L452.9,195.3L453.9,194.6L454.8,193.1L454.6,192.2L455.6,190.2L457.2,188.4L458.1,188L458.8,186.4L458.9,184.9L459.9,183.2L461.7,182.2L463.5,179.3L464.9,178.2L467.5,177.9L469.7,176L471.1,175.3L473.4,173L472.7,169.5L473.8,167.1L474.2,165.7L476,163.8L478.7,162.5L480.8,161.4L482.7,158.5L483.5,156.8L485.6,156.8L487.2,158L489.9,157.8L492.8,158.4L494,158.4L496.6,156.9L499.6,156.4L501.4,155.3L504.1,154.4L508.8,153.9L513.4,153.7L514.8,154.1L517.4,153L520.4,153L521.5,153.6L523.4,153.5L526.4,152.4L528.4,152.7L528.3,154.1L530.6,153.1L530.8,153.6L529.4,155L529.4,156.3L530.4,156.9L530,159.4L528.2,160.7L528.7,162.3L530.2,162.3L530.9,163.6L531.9,164.1L535.2,165L536.3,164.8L538.7,165.2L542.3,166.5L543.6,169L546.1,169.5L550.1,170.7L553,172L554.4,171.3L555.7,170L555.1,167.9L555.9,166.6L557.9,165.3L559.8,164.9L563.6,165.4L564.5,166.7L565.6,166.7L566.5,167.2L569.2,167.5L569.9,168.4L573.6,168.4L576.3,169.1L579,169.9L580.3,170.4L582.5,169.5L583.6,168.7L586,168.5L588,168.8L588.8,170.2L589.4,169.3L591.6,169.9L593.8,170.1L595.2,169.4L596,168.5L595.8,168.3L596.5,167L597.1,164.9L597.5,164.2L597.6,164.2L598.6,161.9L599.9,160L600,159.9L599.7,157.7L600.4,156.6L599.4,155.3L600.4,154.3L598.8,154.5L596.4,153.9L594.5,155.5L590.3,155.8L588.1,154.3L585.1,154.2L584.4,155.4L582.5,155.7L579.8,154.2L576.8,154.3L575.1,151.5L573.1,150L574.5,147.8L572.7,146.5L575.8,143.8L580.1,143.7L581.2,141.6L586.5,142L589.9,140.2L593.1,139.4L597.7,139.3L602.5,141.3L606.5,142.4L609.8,141.9L612.1,142.2L615.4,140.7L615.8,139.5L615.1,137.7L613.5,136.6L612,136.3L611,135.5L607.4,133.1L604.3,132.1L601.9,130.4L603.9,130L606.2,127.7L604.6,126.6L608.7,125.4L608.7,124.8L606.2,125.3L604,125.5L602.1,126.4L599.5,126.5L597.1,127.6L597.3,129.3L598.6,130L601.5,129.8L600.9,130.8L597.9,131.3L594.1,132.9L592.6,132.3L593.2,131L590.1,130.2L590.6,129.7L593.3,128.7L592.5,128.1L588.2,127.4L588,126.4L585.4,126.7L584.4,128.2L582.2,130.3L582.3,131L580.9,131.6L580.1,131.3L579.3,134.7L577.9,135.9L576.9,137.8L577.8,139.4L578.1,140.5L580.5,141.4L580,142.1L576.7,142.2L575.5,143.1L573.2,144.6L572.3,143.3L572.4,142.7L570.7,142.6L569.2,142.4L565.9,143.1L567.8,144.7L566.4,145.1L564.8,145.1L563.4,143.7L562.9,144.3L563.5,145.9L564.9,147.2L563.8,147.9L565.4,149.1L566.7,149.9L566.8,151.5L564.2,150.8L565,152.2L563.3,152.5L564.3,154.9L562.5,155L560.2,153.8L559.2,151.5L558.7,149.7L557.6,148.4L556.2,146.8L556,146L555.5,145.8L555.4,145.2L553.9,144.3L553.7,143L553.9,141.1L554.3,140.2L553.8,139.8L553.2,139.6L552.4,138.7L551.2,138.1L548.6,137.1L547,136.1L544.5,135.3L542.2,133.2L542.7,133L541.4,131.8L541.4,130.9L539.6,130.5L538.8,131.7L537.9,130.7L538,129.8L538.1,129.7L538.7,129.5L536.5,129.1L534.2,130.1L534.4,131.4L534.1,132.2L535,133.6L537.6,135L539,137.3L542.1,139.6L544.2,139.6L544.9,140.2L544.1,140.7L546.6,141.7L548.7,142.6L551,144L551.3,144.5L550.8,145.5L549.3,144.2L546.9,143.8L545.7,145.6L547.7,146.6L547.4,148L546.2,148.2L544.7,150.6L543.6,150.8L543.6,150L544.1,148.5L544.7,147.9L543.7,146.3L542.8,144.9L541.7,144.5L540.8,143.3L539.1,142.8L537.9,141.7L535.8,141.5L533.6,140.3L531.1,138.5L529.2,136.9L528.3,134.1L527,133.8L524.7,132.9L523.4,133.2L521.8,134.5L520.7,134.7L518.1,136.3L512.7,135.6L508.6,136.5L508.3,138.1L508.4,139.7L505.8,141.6L502.3,142.2L502,143.1L500.3,144.7L499.2,146.9L500.3,148.5L498.7,149.7L498.1,151.5L496,152.1L494,154.2L490.5,154.3L487.9,154.2L486.1,155.2L485.1,156.3L483.7,156L482.7,155.1L481.9,153.5L479.3,153.1L478.2,153.8L476.7,153.4L475.3,153.7L475.7,151.5L475.4,149.8L474.2,149.6L473.5,148.5L473.8,146.7L474.9,145.7L475.1,144.6L475.6,142.9L475.6,141.7L475,140.7L474.9,139.8L475,137.8L473.9,136.6L477.8,134.6L481.2,135.1L485,135.1L487.9,135.5L490.2,135.4L494.7,135.5L496.2,133.8L496.7,128.3L493.8,125.4L491.8,124L487.5,122.9L487.2,120.9L490.8,120.3L495.5,121L494.6,117.8L497.3,119L503.7,116.9L504.6,114.6L507,114L509.2,113.5L510.6,112.7L513.1,108.6L516.9,107.5L519.2,107.5L519.7,107L522,106.8L522.6,107.4L524.4,106.1L523.8,105L523.7,103.4L522.6,101.9L522.5,99.1L522.9,98.3L523.7,97.5L526.2,97.3L527.2,96.5L529.4,95.7L529.3,97.2L528.5,98.1L528.8,98.9L530.3,99.3L529.6,100.3L528.8,100L526.8,102L527.6,103.4L527.6,104.5L530.4,105.1L530.4,106.1L533.2,105.6L534.8,104.8L537.9,105.9L539.2,106.8L541.1,106L545.5,104.7L549,103.7L551.7,104.2L551.9,104.9L554.6,104.9L555.2,103.7L559.1,102.8L558.5,100.5L558.6,98.4L559.9,96.6L562.6,95.7L564.8,97.8L567,97.7L567.5,95.6L567.9,93.9L566.8,94.3L565.1,93.3L564.8,91.7L568.3,90.9L571.8,90.5L574.9,91L577.7,90.9L580.9,89.4L578,88L572.9,88.3L568,89.3L563.5,89.9L561.9,88.4L559.2,87.4L559.8,84.7L558.5,82.2L559.8,80.6L562.3,78.8L568.7,75.8L570.5,75.2L570.3,74.1L566.4,72.8L561.6,73.5L558.9,75.5L559.4,77.2L554.9,79.4L549.6,81.8L547.6,85.7L549.5,87.7L552.2,89.2L549.6,92.3L546.7,93L545.7,97.7L544.1,100.3L540.7,100L539.2,102.2L536,102.3L535.1,99.7L532.7,96.5L530.6,92.6L528.8,90.9L523.3,94.1L519.6,94.8L515.7,93.4L514.7,90.4L513.9,84L516.4,82.2L523.8,79.8L529.2,77L534.3,73.1L541,67.7L545.7,65.7L553.3,62.2L559.4,61L564,61.1L568.2,58.8L573.2,58.9L578.2,58.4L586.9,60.4L583.3,61.2L586.4,62.9L589.3,61.9L593.8,63.6L601.4,64.3L611.9,67.4L614.1,68.7L614.2,70.6L611.2,72L606.6,72.8L594.2,70.7L592.2,71L596.7,73.1L597.1,77.2L600.6,78L602.8,78.7L603.2,77.4L601.4,76.2L603.3,75.2L610,76.9L612.3,76.2L610.5,74.2L616.9,71.5L619.5,71.6L622.1,72.6L623.7,70.7L621.4,69L622.7,67.4L620.7,65.6L628.5,66.5L630.1,68.1L626.5,68.4L626.6,70L628.7,70.9L633,70.3L633.7,68.6L639.5,67.2L649.2,64.8L651.3,65L648.6,66.7L652,67L654,66L659.2,65.9L663.3,64.8L666.5,66.4L669.7,64.6L666.7,63L668.2,62.1L676.4,62.9L680.2,63.8L690.3,67L692.2,65.5L689.3,64L689.3,63.5L685.9,63.2L686.8,61.9L685.3,59.7L685.3,58.8L690.4,56.3L692.2,53.8L694.3,53.2L701.6,54L702.2,55.5L699.6,57.8L701.3,58.6L702.2,60.6L701.6,64.4L704.6,66.1L703.4,67.9L698,71.9L701.2,72.3L702.3,71.3L705.3,70.6L706.1,69.2L708.5,67.9L706.9,66.3L708.2,64.5L705.1,64.2L704.4,62.7L706.7,59.9L703.1,57.6L708,55.8L707.4,53.8L708.8,53.7L710.2,55.3L709.1,58L712.1,58.5L710.8,56.5L715.5,55.4L721.3,55.2L726.4,56.8L723.9,54.5L723.6,51.5L728.5,51L735.2,51.1L741.2,50.7L738.9,49.3L742.1,47.5L745.3,47.4L750.7,46L758.1,45.6L759,44.9L766.3,44.6L768.5,45.2L774.8,43.8L779.9,43.8L780.7,42.6L783.3,41.4L789.9,40.3L794.6,41.2L790.8,41.9L797.1,42.3L797.9,43.7L800.4,43L808.5,43L814.8,44.4L817,45.4L816.3,46.9L813.3,47.7L806,49.2L803.9,50.1L807.3,50.4L811.4,51.1L813.9,50.6L815.4,52.4L816.6,51.7L821,51.2L829.9,51.7L830.6,53L842.2,53.4L842.4,51.3L848.3,51.8L852.7,51.8L857.2,53.2L858.5,55L856.8,56.2L860.3,58.4L864.7,59.5L867.4,56.6L871.8,57.8L876.6,57.1L881.9,57.9L884,57.1L888.5,57.5L886.5,55L890.2,53.8L915.3,55.6L917.6,57.2L924.9,59.3L936.1,58.8L941.7,59.3L944,60.4L943.6,62.4L947.1,63.2L950.8,62.7L955.7,62.6L960.9,63.1L966.2,62.8L971,65.3L974.5,64.4L972.2,62.6L973.5,61.4L982.3,62.2L988.1,62L996.1,63.3L1000,64.5L1000,75.6ZM0,64.5L0,64.5L0,64.5L6.8,66.7L14.1,69.4L13.9,71.2L15.7,71.8L15.1,69.8L22.6,70.2L28.1,72.8L25.3,74.1L20.8,74.3L20.7,77.1L19.6,77.6L17,77.5L14.9,76.6L11.2,75.8L10.5,74.6L7.7,74.1L4.6,74.5L3.1,73.5L3.7,72.5L0.3,73.1L1.6,74.4L0,75.6L0,75.6L0,64.5ZM234.3,64.1L232.6,65.1L228.8,64.3L226.6,64.6L222.8,63.3L225.2,62.5L227.2,61.3L230.1,62.1L231.8,62.6L232.6,63.1ZM1000,58.4L1000,59.4L996.9,59.5L996.5,58.6L1000,57.5L1000,58.4ZM0,57.5L0,57.5L0,57.5L0,58.4L0,57.5ZM0,57.5L0.4,57.3L2.7,57.3L6.7,58.1L6.5,58.5L3.6,59.2L0,59.4ZM248.5,63.1L248.5,65.9L252.2,63.7L255.5,65.5L254.7,67.6L257.4,69.4L260.3,67.4L262.3,65L262.4,62L266.4,62.2L270.5,62.6L274.2,64L274.4,65.4L272.3,66.9L274.3,68.3L273.9,69.7L268.5,71.6L264.6,72.1L261.8,71.2L260.9,72.6L258.2,75L257.4,76.2L254.2,78.1L250.2,78.2L248,79.4L247.9,81.2L244.6,81.6L241.2,83.8L238.2,86.9L237.1,89.1L237,92.4L241.1,92.8L242.3,95.4L243.6,97.5L247.5,97L252.7,98.2L255.4,99.2L257.4,100.6L260.9,101.3L263.9,102.5L268.4,102.7L271.5,102.9L271,105.3L271.9,108.1L273.9,111.2L278,113.9L280.2,113L281.7,110.1L280.2,105.7L278.3,104.3L282.7,103L285.8,101L287.4,99.1L287.2,97.2L285.3,94.9L281.9,92.8L285.2,89.9L284,87.3L283,83L285,82.4L289.7,83.1L292.6,83.4L294.9,82.7L297.5,83.6L300.9,85.2L301.7,86.3L306.7,86.5L306.6,88.8L307.5,92.3L310.1,92.8L312.1,94.4L316.1,92.9L318.8,89.8L320.6,88.5L322.8,91L326.4,94.5L329.5,97.9L328.3,99.6L332,101.2L334.5,102.8L339,103.5L340.7,104.4L341.8,106.7L344,107.1L345.1,108.1L345.3,111.3L343.3,112.3L341.3,113.3L336.7,114.3L333.2,116.5L328.5,117L322.6,116.4L318.4,116.4L315.6,116.6L313.2,118.6L309.7,119.8L305.7,123.5L302.5,126.1L304.8,125.6L309.3,121.9L315.1,119.6L319.3,119.4L321.7,120.7L319.1,122.6L320,125.6L320.9,127.7L324.5,129.1L329.1,128.7L331.9,125.5L332.1,127.6L333.9,128.6L330.4,130.4L324.3,132L321.5,133.1L318.4,135.2L316.3,134.9L316.2,132.6L321,130.3L316.6,130.4L313.5,130.7L314,131.6L311,133L308.2,133.9L305.2,134.8L303.6,136.6L303.3,137L303.3,138.5L304.2,140L305.3,140.1L305,139L305.9,139.7L305.7,140.5L303.8,140.9L302.4,140.8L300.4,141.3L299.2,141.5L297.6,141.6L295.3,142.4L299.3,141.9L300.2,142.4L296.3,143.2L294.5,143.3L294.6,142.9L293.7,143.7L294.6,143.8L294,145.8L291.9,147.9L291.7,147.2L291.1,147.1L290.2,146.4L290.8,147.9L291.4,148.4L291.5,149.4L290.6,150.5L289.1,152.7L288.8,152.6L289.7,150.7L288.2,149.7L287.9,147.4L287.4,148.6L288,150.3L286.2,149.9L288.1,150.8L288.2,153.4L289,153.6L289.3,154.6L289.6,157.4L287.9,159.4L285,160.2L283.2,161.9L281.8,162.1L280.4,163.1L280,164L276.9,165.8L275.4,167.1L274.1,168.8L273.6,170.7L274.1,172.7L275.1,175.1L276.3,177L276.3,178.2L277.6,181.4L277.5,183.3L277.4,184.4L276.7,186.1L275.9,186.4L274.5,186.1L274.1,184.9L273,184.3L271.6,181.9L270.3,179.7L269.8,178.7L270.4,176.8L269.6,175.3L267.5,173L266.4,172.5L263.6,173.8L263.1,173.6L261.7,172.4L260,171.7L256.9,172L254.4,171.7L252.3,171.9L251.1,172.3L251.6,173.1L251.6,174.2L252.2,174.7L251.6,175.1L250.6,174.7L249.6,175.2L247.6,175.1L245.5,173.7L243.1,174L241,173.4L239.3,173.6L237,174.2L234.4,176.3L231.7,177.5L230.2,178.8L229.5,180.1L229.5,182L229.6,183.3L230.2,184.3L230.2,184.3L230.2,184.3L229.1,186.7L228.6,188.7L228.4,192.4L228.1,193.8L228.6,195.3L229.5,196.6L230,198.8L231.9,200.9L232.5,202.4L233.6,203.8L236.6,204.5L237.7,205.7L240.1,204.9L242.3,204.7L244.3,204.2L246.1,203.7L247.9,202.5L248.5,200.9L248.7,198.6L249.2,197.8L251.1,197L254,196.4L256.5,196.5L258.2,196.3L258.9,196.9L258.8,198.2L257.3,199.8L256.6,201.5L257.1,202L256.7,203.2L256,205.4L255.3,204.7L254.7,204.7L254.7,205.1L255.3,205.1L255.2,205.9L254.8,207.1L255,207.5L254.7,208.5L254.9,208.8L254.6,210.2L254,210.9L253.5,211L253,212L253.9,212.5L254.1,212.1L254.9,212.4L255.2,212.5L255.8,212L256.6,212L256.9,212.2L257.3,212.1L258.6,212.3L259.9,212.3L260.8,212L261.1,211.7L262,211.8L262.7,212L263.4,211.9L263.9,211.7L265.2,212.1L265.6,212.1L266.5,212.6L267.3,213.3L268.3,213.7L269,214.5L268.8,214.7L268.7,215.3L268.9,216.4L268.3,217.3L268,218.4L267.9,219.6L268.1,220.4L268.1,221.6L267.7,221.9L267.4,223.1L267.6,223.8L267.1,224.5L267.2,225.3L267.6,225.7L268.3,227.2L269.4,228.4L270.7,229.5L271.7,230.5L271.6,231.1L272.8,231.2L273,231L273.8,231.7L275.1,231.5L276.3,230.8L278,230.2L279,229.4L280.5,229.6L280.4,229.8L281.9,229.9L283.2,230.4L284.1,231.3L285.1,232L286.6,232.1L288.7,230.2L289.8,229.9L289.8,229L290.3,226.6L291.9,225.3L293.7,225.3L293.9,224.7L296.1,224.9L298.3,223.5L299.3,222.9L300.7,221.6L301.7,221.7L302.4,222.5L301.9,223.4L301.8,224.1L300.1,224.4L301.1,225.6L301,227.1L299.8,228.7L300.8,230.9L302,230.7L302.7,228.7L301.8,227.7L301.7,225.6L305.1,224.5L304.7,223.2L305.7,222.3L306.7,224.3L308.7,224.3L310.5,225.9L310.6,226.8L313.1,226.8L316,226.5L317.6,227.8L319.8,228.1L321.3,227.3L321.3,226.6L324.8,226.4L328.1,226.3L325.8,227.2L326.7,228.5L328.9,228.7L331,230.1L331.5,232.3L332.9,232.2L334,232.9L335.8,233.9L337.5,235.7L337.6,237.1L338.7,237.2L340.2,238.6L341.3,239.5L344.6,240.1L344.9,239.6L347.1,239.4L350.1,240.1L351.1,240.4L353.1,241.1L356,243.4L356.5,244.6L357.5,244.4L358.1,246L359.7,250.8L361.2,251.3L361.3,253.2L359.2,255.5L360,256.3L364.9,256.8L365,259.6L367.2,257.7L370.6,258.7L375.3,260.4L376.6,262L376.2,263.6L379.4,262.7L384.8,264.2L388.9,264.1L393.1,266.4L396.6,269.5L398.7,270.3L401.1,270.4L402.1,271.3L403.1,274.8L403.5,276.5L402.4,281.1L401,282.9L397.1,286.8L395.3,289.9L393.3,292.3L392.6,292.4L391.8,294.4L392,299.6L391.2,303.9L390.9,305.7L390,306.8L389.6,310.6L386.7,314.2L386.3,317L384,318.2L383.4,319.9L380.3,319.9L376,321L374,322.2L370.9,323L367.6,325.2L365.3,328L364.9,330.1L365.3,331.6L364.8,334.4L364.2,335.8L362.3,337.3L359.2,342.2L356.7,344.4L354.8,345.7L353.6,348.3L351.7,349.9L350.5,351.7L347.4,353.2L345.4,352.6L343.8,352.9L341.3,351.8L339.4,351.8L337.7,350.3L337.5,351.8L341,354.1L340.7,356.1L342.4,357.3L342.3,358.6L339.6,362.2L335.5,363.7L329.9,364.2L326.8,364L327.4,365.6L326.9,367.7L327.4,369.1L325.7,370.1L322.9,370.5L320.2,369.4L319.1,370.2L319.5,372.9L321.4,373.8L322.9,372.9L323.7,374.3L321.2,375.2L318.9,376.9L318.5,379.7L317.9,381.2L315.3,381.2L313.1,382.6L312.3,384.7L315,386.8L317.7,387.3L316.7,389.8L313.4,391.4L311.6,394.6L309.1,395.7L308,397L308.8,399.9L310.7,401.5L309.5,401.4L307.1,401.4L305.7,402.1L303.2,403.1L302.8,405.6L301.6,405.7L298.5,404.8L295.3,402.9L291.8,401.3L290.9,399.5L291.7,397.9L290.3,396.1L290,391.3L291.2,388.6L294.1,386.5L289.9,385.7L292.5,383.2L293.5,378.6L296.6,379.6L298,373.8L296.1,373.1L295.3,376.6L293.5,376.2L294.4,372.2L295.3,367.1L296.6,365.2L295.8,362.5L295.6,359.3L296.8,359.2L298.5,354.7L300.4,350.3L301.6,346.2L300.9,342L301.8,339.7L301.4,336.3L303,332.9L303.5,327.5L304.4,321.7L305.3,315.5L305.1,311L304.5,307.1L301.7,305.5L301.5,304.3L296,301.6L291,298.5L288.9,296.8L287.7,294.5L288.2,293.7L285.8,290.1L283.1,284.9L280.5,279.4L279.3,278.1L278.4,276.1L276.3,274.3L274.3,273.2L275.2,271.9L273.9,269.3L274.7,267.3L276.9,265.6L278.4,263.5L277.8,262.3L276.8,263.6L275.1,262.4L275.7,261.6L275.2,259L276.2,258.6L276.7,256.9L277.7,255.1L277.5,254L279.1,253.4L281,252.3L280.6,251.4L281.6,251.2L281.5,249.8L282.1,248.8L283.5,248.6L284.7,246.9L285.8,245.4L284.7,244.8L285.3,243.1L284.6,240.6L285.2,239.9L284.8,237.5L283.7,236L282.7,235.2L282.1,233.7L282.8,233L282.1,232.8L281.6,231.9L280.2,231.1L279,231.3L278.4,232.3L277.3,233L276.7,233.1L276.4,233.6L277.8,235.1L277,235.5L276.6,235.9L275.3,236.1L274.8,234.4L274.5,234.9L273.6,234.7L273,233.6L271.9,233.4L271.1,233.1L269.9,233.1L269.9,233.7L269.5,233.3L268,232.6L267.5,232.1L267.8,231.6L267.7,231L266.9,230.3L265.8,229.8L264.9,229.4L264.7,228.6L264,228.1L264.1,228.9L263.6,229.6L262.9,228.8L262.1,228.5L261.7,228L261.7,227.1L262.1,226.2L261.3,225.8L261.9,225.3L261,224.4L259.7,223.3L259,222.4L257.9,221.5L256.5,220.3L256.8,219.8L257.2,220.2L257.5,220L257,219.2L256.1,218.9L255.8,219.6L254.2,219.5L253.2,219.3L252.1,218.7L250.5,218.6L249.7,218L248.3,217.5L246.6,217.4L245.3,216.9L243.8,215.7L240.7,212.7L239.2,211.8L237,211.1L235.4,211.3L233.2,212.4L231.8,212.6L229.8,211.9L227.7,211.4L225.1,210.1L223.1,209.7L219.9,208.4L217.6,207.1L216.9,206.3L215.3,206.2L212.5,205.3L211.3,204L208.4,202.5L207,200.7L206.3,199.3L207.2,199.1L206.9,198.3L207.6,197.6L207.6,196.6L206.7,195.4L206.4,194.3L205.5,192.9L203,190.1L200.2,187.9L198.9,186.2L196.5,185.1L196,184.4L196.4,182.7L195,182L193.4,180.7L192.7,178.7L191.2,178.5L189.6,177L188.3,175.7L188.1,174.8L186.6,172.7L185.7,170.6L185.7,169.5L183.7,168.4L182.8,168.5L181.2,167.8L180.7,168.9L181.2,170.2L181.5,172.3L182.4,173.5L184.5,175.4L184.9,176L185.4,176.2L185.7,177.2L186.2,177.2L186.8,178.9L187.6,179.6L188.2,180.6L190,182L190.9,184.6L191.7,185.8L192.5,187.2L192.6,188.6L194,188.7L195.1,190L196.1,191.2L196,191.7L194.9,192.7L194.4,192.7L193.6,191L191.8,189.4L189.8,188.1L188.4,187.4L188.5,185.4L188.1,183.9L186.7,183L184.8,181.8L184.5,182.1L183.8,181.4L182,180.7L180.4,179.1L180.6,178.9L181.8,179.1L182.8,178L182.9,176.8L180.7,174.8L179.1,174L178.1,172.3L177.1,170.5L175.8,168.2L174.6,165.7L174.2,164.3L172.4,162.7L171.1,162.4L170.8,161.6L169.2,161.4L168.2,160.7L165.6,160.4L164.9,160L164.6,158.5L161.9,155.7L159.6,151.8L159.7,151.2L158.5,150.2L156.3,147.9L155.9,145.6L154.5,144.1L155.1,141.8L155,139.4L154.1,137.3L155.2,134.7L155.8,129.7L155.3,125.9L154.5,123.6L153.7,122.3L154,121.7L158,122.7L159.5,125.3L160.2,124.6L159.7,122.3L158.8,120L158.4,120L153,117.3L151,116.1L146,114.9L144.5,112.5L144.9,110.8L141.3,109.6L140.8,107.3L137.5,105.3L137.4,103.9L135.9,102.8L133.4,102L132.6,99.5L129.1,97.3L127.6,94.7L124.9,94.5L120.5,94.4L117.2,93.6L111.5,90.7L108.8,90.2L104,89.2L100.1,89.4L94.7,88.2L91.4,87L88.3,87.6L88.8,89.5L87.3,89.7L84.1,90.3L81.6,91.2L78.6,91.8L78.2,90.2L79.4,87.4L82.4,86.6L81.6,85.9L78.1,87.4L76.2,89.3L72.2,91.2L74.2,92.6L71.6,94.6L68.6,95.8L65.8,96.6L65.1,97.8L60.8,99.3L59.9,100.6L56.7,101.8L54.8,101.5L52.2,102.3L49.3,103.3L47,104.2L42.3,105L41.8,104.5L44.9,103.2L47.6,102.4L50.5,100.8L54,100.5L55.4,99.4L59.2,97.7L59.8,97.2L61.9,96.2L62.4,94.1L63.8,92.4L60.6,93.3L59.7,92.8L58.2,93.8L56.4,92.4L55.6,93.4L54.6,92L51.8,93.1L50.1,93.1L49.9,91.5L50.4,90.5L48.6,89.5L45,90L42.6,88.7L40.7,88L40.7,86.5L38.6,85.3L39.6,83.7L41.9,82.1L42.9,80.7L45.1,80.5L47,80.9L49.3,79.6L51.3,79.8L53.4,79L52.9,77.7L51.3,77.2L53.4,76.1L51.7,76.2L48.7,76.8L47.9,77.4L45.7,76.8L41.8,77.1L37.7,76.4L36.5,75.3L33,73.7L36.9,72.5L43.1,71.2L45.4,71.2L45,72.6L50.9,72.5L48.6,70.7L45.2,69.7L43.3,68.3L40.6,67.1L36.8,66.2L38.3,64.8L43.3,64.7L46.8,63.4L47.4,62.1L50.3,60.7L53,60.4L58.2,59.2L60.8,59.4L65.1,57.9L69.3,58.5L71.3,59.7L72.5,59.2L77.2,59.4L77,60L81.3,60.5L84.1,60.2L90,61.1L95.3,61.3L97.4,61.7L101.1,61.2L105.4,62.1L108.4,62.5L113.6,63.1L117.9,64.5L120.8,64.7L123.3,63.6L126.6,62.7L130.8,63L134.9,61.8L139.5,61.1L141.4,62.3L143.4,61.6L144.1,60.3L146,60.6L150.7,63.1L154.4,61.2L154.8,63.3L158.2,62.9L159.2,62.1L162.6,62.2L166.8,63.4L173.3,64.4L177.2,64.9L179.9,64.7L183.6,66.1L179.7,67.5L184.7,68.1L192.2,67.8L194.6,67.3L197.6,68.9L200.6,67.5L197.7,66.4L199.5,65.4L202.9,65.3L205.1,65L207.4,65.7L210.2,67.2L213.3,67L218.2,68.2L222.5,67.8L226.5,67.8L226.2,66.1L228.7,65.6L233,66.6L233,69.2L234.8,67L237,67L238.2,64.3L235.3,62.5L232,61.4L232.2,58.3L235.5,56.3L239.2,56.8L242,58L245.8,61.1L243.3,62.5ZM182.9,53L181.5,54.3L187.7,53.5L191.5,54.9L194.7,53.4L197.2,54.4L199.5,57.1L200.9,55.9L198.9,53.1L201.3,52.7L204.1,53.1L207.2,54.2L209,56.9L209.8,58.9L214.5,60.3L219.5,61.6L219.2,62.8L214.6,63L216.4,64.1L215.5,65.1L210.4,64.7L205.7,63.9L202.4,64.1L197.2,65.1L189,65.5L185.2,65.7L183.7,64.4L179.9,63.7L177.5,64L174.1,61.8L175.9,61.5L180.2,61L184.1,61.1L187.7,60.6L182.4,60L176.4,60.2L172.5,60.2L171,59.1L177.5,58L173.2,58.1L168.3,57.3L170.7,55.3L172.6,54.1L180,52.5ZM209.7,52.2L207.3,54L202.9,52.1L203.9,51.7L207.6,51.6ZM287.9,53L288.2,53.8L285.2,53.7L282.2,53.7L279.2,54.1L278.4,53.9L275.3,52.4L275.5,51.4L276.8,51.2L283.2,51.5ZM259.6,52.9L261.7,54.6L264.3,52.4L271.3,51.2L276.1,54.1L275.7,55.9L281.2,55.1L283.8,54L290,55.4L293.8,56.8L294.2,58L299.3,57.3L302.2,59.1L308.9,60.2L311.3,61.3L314,63.9L308.9,65.2L315.4,67L319.8,67.6L323.8,70.2L328.2,70.4L327.3,72.3L322.5,75.6L319,74.4L314.7,71.7L311.1,72L310.7,73.6L313.6,75.3L317.4,76.5L318.6,77.3L320.4,80L319.4,82L315.9,81.3L308.9,79L312.9,81.4L315.8,83.1L316.2,84.1L308.7,83L302.7,81.4L299.3,80L300.3,79.2L296.2,77.8L292.1,76.4L292.2,77.3L284.1,77.7L281.8,76.7L283.6,74.7L288.8,74.6L294.6,74.3L293.6,73.3L294.6,71.9L298.2,69.2L297.4,68L296.4,67L292.1,65.7L286.5,64.7L288.3,64L285.3,62.3L282.9,62.1L280.7,61.2L279.2,62L274.2,62.4L264,61.8L258.2,60.9L253.7,60.5L251.4,59.6L254.3,58.3L250.3,58.3L249.4,55.5L251.6,53L254.4,51.8L261.6,51.1ZM221.2,51L224.5,51.6L229.5,51.2L230.2,52L227.6,53.4L231.8,54.6L231.3,57.1L226.8,58.1L224.1,57.9L222.2,56.8L215.3,54.7L215.3,53.8L221,54.1L217.9,52.3ZM898.9,52.7L894.7,52.8L889,52.5L888.5,52.3L891.1,51.2L894.6,51L898.6,52ZM241.1,54L238.1,56L235,55.9L233.2,53.5L233.3,52.1L234.7,50.9L237.5,50.2L243.3,50.3L248.6,51L244.4,53.4ZM165.4,57.8L158.1,59.2L156.6,57.9L150.2,56.5L151.1,55.6L153.3,53.3L155.7,51.4L153,49.7L162.4,49.3L166.4,49.9L173.5,50L176.2,50.8L179.1,52L175.6,52.7L168.8,54.7L165.4,56.6ZM918.7,47.5L915.5,48.6L911,48.4L905.9,47.3L906.5,46.4L911.7,46.8ZM240,47.8L238.5,48.9L234.4,48.7L231.1,48L232.5,46.7L236.5,46L239,47ZM903,46.2L900.8,48.3L890.6,48.2L886,48.9L880.5,47.1L882,45.1L885.6,44.6L893,44.7ZM226.4,43L228.5,44.3L228.6,45.7L227.3,47.8L222.8,48.1L219.8,47.6L219.8,46L215.3,46.2L215.1,44.1L218.1,44.1L222.3,43.2L226.2,43.4ZM199.4,44.4L200.5,45.4L203,45L205.9,45.1L206.4,46.4L204.7,47.8L195.3,48.2L188.3,49.4L184,49.5L183.7,48.6L189.5,47.3L176.9,47.7L173,47.2L176.8,44.4L179.4,43.7L187.3,44.6L192.2,46.3L197,46.5L193.1,43.8L195.6,42.8L198.5,43.1ZM659.8,59.7L658.2,59.9L649.1,59.5L648.4,58.3L643.3,57.6L642.9,56.1L645.8,55.5L645.7,54L651.2,51.6L648.6,51.2L655.3,48.8L654.5,47.6L660.7,46.1L669.9,44.3L679.2,43.8L683.9,42.7L689.3,42.4L691.3,43.5L689.4,44.4L679.5,45.7L671.1,47.1L662.4,49.7L658.3,52.4L653.9,55.1L654.5,57.4ZM237,41.9L240.1,42.8L245.5,42.8L247.9,43.7L247.3,44.8L250.5,45.4L252.3,46.1L256,46.2L260.1,46.4L264.5,45.8L270.1,45.6L274.6,45.8L277.6,46.8L278.2,48L276.5,48.7L272.4,49.3L268.8,49L260.8,49.4L255.1,49.5L250.7,49.1L243.3,48.2L242.3,46.7L242,45.3L239.2,44.1L233.4,43.8L230.2,42.9L231.3,41.8ZM177.2,40.4L176.8,42.6L174.7,43.5L172.1,43.7L166.9,44.8L162.5,45.3L158.7,44.7L163.5,42.6L169.2,40.8L173.4,40.8ZM239.3,40.8L238.1,40.9L232.9,40.7L232.1,39.9L237.7,39.9L239.7,40.5ZM193.9,40.3L188.7,41.1L184.6,40.2L186.9,39.3L190.9,39L194.9,39.5ZM568.7,39.9L562.5,41L557.6,40.3L559.5,39.6L557.8,38.7L563.6,38.2L564.7,39.2ZM195.4,37.8L192,38.3L187.4,38.3L187.4,37.9L190.3,37.1L191.8,37.2ZM233.8,39.3L229.7,39.9L227.4,39.2L226.2,38.2L226,37L229.6,37.1L231.2,37.3L234.6,38.3ZM222.1,38.5L223.1,39.7L218.6,39.4L214,38.5L207.8,38.4L210.5,37.6L207.2,36.9L207,35.8L212.4,36.2L219.9,37.2ZM791.9,38.6L776.2,39.7L781.3,36L783.6,35.7L785.7,35.9L792.7,37.5ZM550.7,34.7L559.8,36.8L552.9,37.9L551.3,39.9L548.9,40.4L547.6,42.8L544.2,42.9L538.2,41.2L540.7,40.2L536.6,39.4L531.2,37L529,34.9L536.6,33.9L538.1,34.8L542.1,34.8L543.1,33.8L547.2,33.7ZM570.7,32.8L576.1,33.7L572,35.2L564,35.6L555.8,35.1L555.3,34.3L551.3,34.3L548.2,33L556.8,32.2L560.9,32.9L563.7,32.1ZM642,32.4L638.3,32.7L635.8,32.9L635.4,33.4L632.2,33.9L629.2,33.2L630.8,32.3L624.6,32.2L630,31.7L634.2,31.7L634.8,32.5L636.4,31.8L639,31.3L643.1,31.9ZM777.6,37L771.5,37.3L763.8,36.5L759.2,35.5L757.1,33.5L753.3,32.9L760.5,31L766.5,30.4L771.9,31.8L778.3,34.5ZM258.3,34.8L261.6,35.7L257.8,36.6L252.7,38.6L247.8,38.8L242,38.5L239,37.4L239.1,36.3L241.3,35.6L236.2,35.6L233.1,34.7L231.4,33.4L233.3,32.2L235.2,31.4L238.1,31.2L236.8,30.5L243.3,30.4L246.9,31.9L251.5,32.5L256.1,33ZM309.7,25.3L317.1,25.5L323.1,25.8L328.2,26.6L328.1,27.3L321.3,28.5L314.6,29.1L312.1,29.7L318.1,29.7L311.6,31.4L307,32.2L302.3,34.4L296.5,34.9L294.8,35.5L286.4,35.8L290.2,36.1L288.3,36.6L290.6,38L287.9,38.9L283.6,39.7L282.3,40.8L278.4,41.6L278.8,42.3L283.6,42.2L283.6,42.8L276.2,44.5L269,43.7L260.8,44.2L256.7,43.8L251.4,43.7L251.1,42.4L256.2,41.7L254.8,39.7L256.5,39.5L264,40.7L260.2,38.9L255.7,38.4L257.9,37.3L262.8,36.7L263.6,35.7L259.7,34.6L258.5,33.2L266.1,33.3L268.3,33.6L272.6,32.6L266.4,32.3L256.7,32.5L251.8,31.5L249.4,30.4L246.2,29.6L245.6,28.6L249.7,28.1L253,28L258.4,27.6L262.5,26.5L265.9,26.7L268.9,27.4L271.1,25.9L274.7,25.5L279.7,25.2L288.2,25.1L289.7,25.4L297.7,24.9L303.7,25.1ZM424.7,24.1L442.1,26.3L437,27.4L426.3,27.5L411.4,27.8L412.8,28.3L422.6,28L431,28.9L436.4,28.1L438.7,29.1L435.6,30.7L442.7,29.7L456.2,28.6L464.5,29.1L466.1,30.3L454.8,32.3L453.2,32.9L444.3,33.4L450.7,33.5L447.5,35.6L445.3,37.4L445.4,40.4L448.7,42.3L444.3,42.4L439.8,43.3L444.9,44.7L445.6,47.1L442.6,47.3L446.2,49.7L440,49.9L443.2,51.1L442.3,52L438.4,52.5L434.5,52.5L438,54.4L438.1,55.6L432.6,54.5L431.1,55.2L434.9,55.9L438.5,57.6L439.6,59.8L434.6,60.4L432.5,59.3L429,57.7L430,59.6L426.8,61L434.1,61.2L437.9,61.3L430.5,63.7L422.9,65.9L414.8,66.9L411.7,66.9L408.9,68L405,70.9L399,72.8L397.1,73L393.4,73.6L389.4,74.3L387,76L387,77.9L385.6,79.8L381.1,82L382.2,84.2L380.9,86.5L379.5,89.2L375.6,89.3L371.5,87.1L365.9,87.1L363.2,85.5L361.4,82.8L356.6,79.4L355.2,77.6L354.8,75.1L350.9,72.5L351.9,70.5L350.1,69.5L352.8,66.2L357,65.2L358.1,64L358.7,61.9L355.5,62.8L354,63.3L351.5,63.7L348.1,62.7L347.9,60.9L349,59.4L351.6,59.3L357.3,60.1L352.5,58.3L350,57.4L347.2,57.8L344.9,57.1L348,54.5L346.3,53.4L344.1,51.5L340.8,48.6L337.2,47.5L337.3,46.3L329.8,44.7L323.9,44.5L316.5,44.6L309.7,44.8L306.5,43.9L301.7,42.2L309,41.3L314.5,41.2L302.7,40.5L296.4,39.3L296.8,38.2L307.3,36.9L317.5,35.6L318.5,34.6L311,33.6L313.5,32.5L323.1,30.5L327.1,30.2L326,29L332.6,28.2L341.1,27.8L349.6,27.8L352.7,28.6L360,27.1L366.7,28.2L370.6,28.4L376.3,29.3L369.7,27.8L370.1,26.6L379.4,24.9L389.2,25.1L392.7,24L402.5,23.8Z"></path>
+          <g id="pins"></g>
+        </svg>
+        <div class="atlas-foot"><span id="map-online"></span><span data-i="mapHint">Tap a pin to see what's there</span></div>
+        <div class="pop" id="pop" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail">
+    <div class="wrap">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" id="ty-all" aria-pressed="true" data-i="tyAll">All</button>
+        <button type="button" id="ty-ev" aria-pressed="false" data-i="tyEv">Events</button>
+        <button type="button" id="ty-pj" aria-pressed="false" data-i="tyPj">Projects</button>
+      </div>
+      <input type="search" id="q" placeholder="Search events, roles, topics…" data-ph="phSearch">
+      <select id="f-topic" aria-label="Topic"></select>
+      <select id="f-region" aria-label="Region"></select>
+      <select id="f-format" aria-label="Format"></select>
+      <button class="btn sm ghost" id="f-reset" type="button" data-i="reset">Reset</button>
+    </div>
+  </div>
+
+  <section class="block" id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2><span data-i="evTitle">IGP Official Events</span><span class="count" id="ev-count"></span></h2>
+          <p data-i="evSub">Times are shown in the event's own time zone and in yours.</p></div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="vw-list" aria-pressed="true" data-i="vList">Schedule</button>
+          <button type="button" id="vw-cal" aria-pressed="false" data-i="vCal">Calendar</button>
+        </div>
+      </div>
+      <div id="ev-body"></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2><span data-i="pjTitle">Student Project Recruitment</span><span class="count" id="pj-count"></span></h2>
+          <p data-i="pjSub">Roles open on projects started by IGP students. You apply through IGP; we contact you before any introduction.</p></div>
+      </div>
+      <div id="pj-body"></div>
+      <div class="process" aria-label="How introductions work">
+        <div><span class="k">1</span><b data-i="p1">Apply</b><span data-i="p1s">Tell us who you are and why the role fits.</span></div>
+        <div><span class="k">2</span><b data-i="p2">IGP contacts you</b><span data-i="p2s">A team member checks fit, usually within a week.</span></div>
+        <div><span class="k">3</span><b data-i="p3">Introduction</b><span data-i="p3s">We connect you with the project lead.</span></div>
+        <div><span class="k">4</span><b data-i="p4">Matched</b><span data-i="p4s">You start working together.</span></div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="wrap" data-i="foot">InGenius Prep · IGP Community Hub</div></footer>
+</main>
+
+<main id="admin" class="admin" hidden>
+  <div class="wrap">
+    <div class="eyebrow" data-i="adEyebrow">Team workspace</div>
+    <h2 style="font-size:32px;font-stretch:85%;margin-top:8px" data-i="adTitle">Applications & content</h2>
+    <div class="admin-bar" id="admin-bar" hidden></div>
+    <div class="atabs" role="tablist" id="admin-tabs">
+      <button role="tab" id="at-inbox" aria-selected="true" data-i="atInbox">Inbox</button>
+      <button role="tab" id="at-events" aria-selected="false" data-i="atEvents">Events</button>
+      <button role="tab" id="at-projects" aria-selected="false" data-i="atProjects">Projects</button>
+    </div>
+    <div id="admin-body"></div>
+  </div>
+</main>
+
+<script type="application/json" id="hub-data">{"events": [{"title": "Well-Rounded Won't Get You In: A High School Strategy for Elite Admissions", "titleZh": "全面发展并不能让你脱颖而出：冲刺顶尖大学的高中规划策略", "start": "2026-09-04T00:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "Admissions Strategy", "topicZh": "顶尖大学申请策略", "tags": ["Admissions", "Strategy", "High School"], "registration": "external", "url": "https://go.ingeniusprep.com/igp-webinar-9.3.26", "published": true, "id": "EVT-260903-ONLINE"}, {"title": "Career Exploration Forum | InGenius", "titleZh": "职业探索论坛 | InGenius", "start": "2026-09-12T17:00:00.000Z", "tz": "America/New_York", "format": "offline", "place": "tba", "address": "", "addressZh": "", "topic": "Career Exploration", "topicZh": "职业探索", "tags": ["Career", "Business", "Humanities"], "registration": "request", "url": "", "published": true, "id": "EVT-260912-CAREER"}, {"title": "SH: Cornell Former Admissions Officer Insights & Athletic Admissions", "titleZh": "上海：康奈尔前招生官视角分享 & 体育升学", "start": "2026-09-12T02:00:00.000Z", "tz": "Asia/Shanghai", "format": "offline", "place": "shanghai", "address": "Shanghai, China", "addressZh": "中国 · 上海", "topic": "Admissions & Athletics", "topicZh": "名校申请与体育升学", "tags": ["Admissions", "Sports", "Strategy"], "registration": "request", "url": "", "published": true, "id": "EVT-260912-SH"}, {"title": "Back to School Event", "titleZh": "开学季活动", "start": "2026-09-13T17:00:00.000Z", "tz": "America/New_York", "format": "offline", "place": "irvine", "address": "1220 Roosevelt, Irvine, CA 92620", "addressZh": "美国 · 加州尔湾 · 1220 Roosevelt", "topic": "Back to School", "topicZh": "开学季 / 学生社区", "tags": ["Community", "High School", "Admissions"], "registration": "request", "url": "", "published": true, "id": "EVT-260913-IRVINE"}, {"title": "Former Admissions Officer Australia & New Zealand In-Person Meeting", "titleZh": "前招生官澳新线下会谈", "start": "2026-09-13T05:00:00.000Z", "tz": "America/New_York", "format": "offline", "place": "anz", "address": "Australia / New Zealand", "addressZh": "澳大利亚 / 新西兰", "topic": "Regional Event", "topicZh": "澳新地区活动", "tags": ["Community"], "registration": "request", "url": "", "published": true, "id": "EVT-260913-NZ"}, {"title": "Former Admissions Officer Shenzhen In-Person Meeting", "titleZh": "前招生官深圳线下会谈", "start": "2026-09-13T02:00:00.000Z", "tz": "Asia/Shanghai", "format": "offline", "place": "shenzhen", "address": "Shenzhen, China", "addressZh": "中国 · 深圳", "topic": "Regional Event", "topicZh": "地区线下活动", "tags": ["Community", "Admissions"], "registration": "request", "url": "", "published": true, "id": "EVT-260913-SZ"}, {"title": "AI Video Making Stories EP2: Storyboarding, Sequencing & AI Scriptwriting", "titleZh": "AI 视频创作 EP2：分镜、叙事编排与 AI 脚本写作", "start": "2026-09-19T00:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "AI & Creativity", "topicZh": "AI 与创意表达", "tags": ["AI", "Media", "Writing", "Design"], "registration": "external", "url": "https://go.ingeniusprep.com/ai-videomaking-workshop-episode-2-9.18.26", "published": true, "id": "EVT-260918-AIVIDEO"}, {"title": "Admission Insights for Local High School Students / Pre-Med & STEM Admissions", "titleZh": "本地高中生升学洞察：医学预科与 STEM 申请", "start": "2026-09-19T17:00:00.000Z", "tz": "America/New_York", "format": "offline", "place": "tba", "address": "", "addressZh": "", "topic": "Pre-Med & STEM", "topicZh": "医学预科与 STEM 申请", "tags": ["Pre-Med", "STEM", "Admissions", "Health"], "registration": "request", "url": "", "published": true, "id": "EVT-260919-STEM"}, {"title": "The Junior Year Checkpoint: What Admissions Officers Wish You Were Doing Right Now", "titleZh": "高二升学规划关键期：招生官希望你现在开始做什么？", "start": "2026-11-06T01:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "Admissions Strategy", "topicZh": "申请策略", "tags": ["Admissions", "Strategy"], "registration": "external", "url": "https://us02web.zoom.us/webinar/register/WN_GOqqkvGxRbmvei1oK2gQCg", "published": true, "id": "EVT-261105-JUNIOR"}, {"title": "AI & Recruitment Student Workshop", "titleZh": "AI 时代，如何在求职中脱颖而出？", "start": "2026-11-07T01:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "AI & Careers", "topicZh": "AI 与职业发展", "tags": ["AI", "Career"], "registration": "external", "url": "https://us02web.zoom.us/webinar/register/WN_5ysAksQUSXO4sfu_wBNpBg", "published": true, "id": "EVT-261106-AICAREER"}, {"title": "What Colleges Want Now: Early Decision, AI, and the New Admissions Priorities", "titleZh": "解读大学录取新标准：ED早申、AI与招生重点变化", "start": "2026-11-11T01:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "Admissions Strategy", "topicZh": "申请策略", "tags": ["Admissions", "Strategy", "AI"], "registration": "external", "url": "https://us02web.zoom.us/webinar/register/WN_ZcSyNWuFTkakINEX4kvsGA", "published": true, "id": "EVT-261110-PRIORITIES"}, {"title": "How to Demonstrate Leadership in High School?", "titleZh": "高中阶段如何展现领导力？", "start": "2026-11-13T00:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "Leadership", "topicZh": "领导力培养", "tags": ["Leadership", "High School", "Admissions"], "registration": "external", "url": "https://us02web.zoom.us/webinar/register/WN_rzTrUknPTembvSuAwbWnQg", "published": true, "id": "EVT-261112-LEADERSHIP"}, {"title": "How to Take Advantage of Summer 2027 to Enhance Your College Applications", "titleZh": "规划2027年暑假：如何提升大学申请竞争力？", "start": "2026-11-20T02:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "Summer Planning", "topicZh": "暑期规划", "tags": ["Admissions", "Strategy", "High School"], "registration": "external", "url": "https://us02web.zoom.us/webinar/register/WN_zeYl93KFSkiRYvZ6hzUYjg", "published": true, "id": "EVT-261119-SUMMER"}, {"title": "AI in Medicine: From pre-med student to future AI innovator", "titleZh": "AI赋能医学：从准医学生到未来医疗创新者", "start": "2026-11-21T01:00:00.000Z", "tz": "America/New_York", "format": "online", "place": "online", "address": "", "addressZh": "", "topic": "AI & Pre-Med", "topicZh": "AI 与医学", "tags": ["AI", "Pre-Med", "Health"], "registration": "external", "url": "https://go.ingeniusprep.com/ai-in-medicine-igc-11.20.26", "published": true, "id": "EVT-261120-AIMED"}], "projects": [{"name": "Happiness Gallery", "nameZh": "幸福画廊", "role": "Web Content & Layout Specialist", "roleZh": "网站内容与版式协作者", "summary": "Create and structure web content for a student-led gallery initiative.", "summaryZh": "为学生发起的画廊项目搭建网站内容结构与页面呈现。", "grade": "11", "place": "shenzhen", "location": "Shenzhen", "locationZh": "中国 · 深圳", "tags": ["Design", "Writing", "Media", "Humanities"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 1, "id": "P01"}, {"name": "Ericcc — Music Account", "nameZh": "Ericcc 音乐账号", "role": "Content & Illustration Collaborator", "roleZh": "内容与插画协作者", "summary": "Collaborate on posts, comics, and music-related creative content.", "summaryZh": "共同创作音乐相关的帖子、漫画和视觉内容。", "grade": "10", "place": "la", "location": "LA / Beijing", "locationZh": "美国 · 洛杉矶 / 中国 · 北京", "tags": ["Media", "Art", "Writing", "Design"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 2, "id": "P02"}, {"name": "Music Production Project", "nameZh": "音乐制作项目", "role": "Music Co-Creator / Arranger", "roleZh": "音乐共创 / 编曲伙伴", "summary": "Student music project looking for peers interested in arranging and co-creating.", "summaryZh": "寻找对编曲、制作和音乐共创感兴趣的学生伙伴。", "grade": "10", "place": "albany", "location": "Albany, US", "locationZh": "美国 · 奥尔巴尼", "tags": ["Music", "Art", "Media", "Technology"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 3, "id": "P03"}, {"name": "Gamified Robotics Learning Platform", "nameZh": "游戏化机器人学习平台", "role": "Web / Programming Collaborator", "roleZh": "网站 / 编程协作者", "summary": "Develop a gamified website teaching robotics and programming to younger students.", "summaryZh": "共同开发面向低年级学生的机器人与编程游戏化学习网站。", "grade": "11", "place": "sydney", "location": "Sydney", "locationZh": "澳大利亚 · 悉尼", "tags": ["STEM", "Robotics", "AI", "Education", "Design"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 4, "id": "P04"}, {"name": "Find Your Career Club", "nameZh": "职业探索社团", "role": "Offline Event Volunteers", "roleZh": "线下活动志愿者", "summary": "Support future student career exploration events and community programming.", "summaryZh": "协助职业探索活动的现场执行与学生社区运营。", "grade": "11", "place": "hongkong", "location": "Hong Kong", "locationZh": "中国香港", "tags": ["Career", "Business", "Community", "Leadership"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 5, "id": "P05"}, {"name": "Lost & Found", "nameZh": "Lost & Found 国际学生社区", "role": "Tutors, Volunteers & Community Members", "roleZh": "辅导员 / 志愿者 / 社区成员", "summary": "Online creative community supporting international students seeking belonging and inspiration.", "summaryZh": "面向国际学生的线上创意社区，提供陪伴、灵感与同伴连接。", "grade": "11", "place": "canada", "location": "Canada / Online", "locationZh": "加拿大 / 线上", "tags": ["Community", "Writing", "Humanities", "Education", "Mental Health"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 6, "id": "P06"}, {"name": "Ampersand Quarterly", "nameZh": "Ampersand 学生季刊", "role": "Literary & Art Contributors", "roleZh": "文学与艺术投稿者", "summary": "A student literary magazine accepting writing and visual art submissions.", "summaryZh": "学生文学杂志，招募文字作者与视觉艺术投稿者。", "grade": "11", "place": "us", "location": "US / Online", "locationZh": "美国 / 线上", "tags": ["Writing", "Art", "Humanities", "Media"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 7, "id": "P07"}, {"name": "Touch Grass Club", "nameZh": "Touch Grass 青年讨论社", "role": "Co-founders & Club Members", "roleZh": "联合发起人 / 社团成员", "summary": "A youth discussion club creating space for meaningful conversations and activities.", "summaryZh": "围绕青年议题开展讨论与活动，寻找共同发起与参与的伙伴。", "grade": "9", "place": "vietnam", "location": "Vietnam / Online", "locationZh": "越南 / 线上", "tags": ["Community", "Humanities", "Leadership", "Wellness"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 8, "id": "P08"}, {"name": "East Asia Research Website", "nameZh": "东亚研究网站", "role": "Research & Content Collaborator", "roleZh": "研究与内容协作者", "summary": "Help build a student website and blog focused on East Asia research and lived experience.", "summaryZh": "共同搭建聚焦东亚研究与真实经验的学生网站和博客。", "grade": "11", "place": "us", "location": "US / Online", "locationZh": "美国 / 线上", "tags": ["Humanities", "Research", "Writing", "Policy"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 9, "id": "P09"}, {"name": "Resonate — Mental Health & Music Therapy", "nameZh": "Resonate：心理健康与音乐疗愈", "role": "Website Builder / Marketing / Mental Health Research", "roleZh": "网站开发 / 市场传播 / 心理健康研究", "summary": "A teen mental-health platform combining research, music therapy, games, and AI-enabled support.", "summaryZh": "结合研究、音乐疗愈、游戏与 AI 支持的青少年心理健康平台。", "grade": "11", "place": "uk", "location": "UK / Online", "locationZh": "英国 / 线上", "tags": ["Health", "AI", "Music", "Psychology", "Marketing"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 10, "id": "P10"}, {"name": "Women Health Curriculum", "nameZh": "青少年女性健康课程", "role": "Curriculum Designer / Community Lead", "roleZh": "课程设计 / 社区负责人", "summary": "Build practical health education for adolescent girls through curriculum and local outreach.", "summaryZh": "设计面向青春期女生的实用健康课程，并推动本地社区传播。", "grade": "11", "place": "hongkong", "location": "Hong Kong / China", "locationZh": "中国香港 / 中国大陆", "tags": ["Health", "Education", "Community", "Pre-Med", "Policy"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 11, "id": "P11"}, {"name": "Natural Landscape Photography Website", "nameZh": "自然景观摄影网站", "role": "Co-Creator / Photography Contributor", "roleZh": "项目共创 / 摄影投稿者", "summary": "Environmental and landscape storytelling through photography, geology, and geography.", "summaryZh": "通过摄影、地质与地理视角讲述自然景观和环境故事。", "grade": "11", "place": "shanghai", "location": "Shanghai / Online", "locationZh": "中国 · 上海 / 线上", "tags": ["Sustainability", "Environment", "Photography", "STEM", "Art"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 12, "id": "P12"}, {"name": "Heart Health Device Project", "nameZh": "心脏健康设备项目", "role": "Website Operations / School Partner", "roleZh": "网站运营 / 学校合作伙伴", "summary": "AI-enabled cardiovascular risk assessment device seeking content and school outreach support.", "summaryZh": "AI 心血管风险评估设备项目，招募内容运营与学校合作支持。", "grade": "11", "place": "beijing", "location": "Beijing / Online", "locationZh": "中国 · 北京 / 线上", "tags": ["Pre-Med", "Health", "AI", "Biology", "Engineering"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 13, "id": "P13"}, {"name": "Bright Beats", "nameZh": "Bright Beats 音乐公益项目", "role": "Chapter Lead / Music Volunteers", "roleZh": "地区负责人 / 音乐志愿者", "summary": "Lead local chapters and music sessions while building program management and social impact skills.", "summaryZh": "运营地区分部和音乐活动，在实践中积累项目管理与公益影响力经验。", "grade": "11", "place": "virginia", "location": "Virginia, US / Hybrid", "locationZh": "美国 · 弗吉尼亚", "tags": ["Music", "Community", "Leadership", "Education"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 14, "id": "P14"}, {"name": "EmpowerAsia Financial Initiative", "nameZh": "EmpowerAsia 金融素养项目", "role": "Community Partners", "roleZh": "社区合作伙伴", "summary": "Financial literacy education supporting domestic and migrant workers in Hong Kong.", "summaryZh": "面向香港家政及移民劳动者开展金融素养教育，寻找社区合作伙伴。", "grade": "11", "place": "hongkong", "location": "Hong Kong", "locationZh": "中国香港", "tags": ["Business", "Finance", "Community", "Policy", "Education"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 15, "id": "P15"}, {"name": "Pain Map", "nameZh": "Pain Map 运动伤病项目", "role": "Volunteers / Sports Science Co-Creators", "roleZh": "志愿者 / 运动科学共创伙伴", "summary": "A student initiative focused on sports injuries, rehabilitation, training, and health education.", "summaryZh": "围绕运动损伤、康复、训练与健康教育开展学生研究与内容共创。", "grade": "10", "place": "ohio", "location": "Ohio, US / Online", "locationZh": "美国 · 俄亥俄 / 线上", "tags": ["STEM", "Sports", "Health", "Education", "Research"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 16, "id": "P16"}, {"name": "Voice of Female Athlete", "nameZh": "女性运动员之声", "role": "Female Athlete Interview Participants", "roleZh": "女性运动员访谈参与者", "summary": "Student interview project highlighting the experiences and voices of female athletes.", "summaryZh": "通过学生访谈记录女性运动员的真实经历与声音。", "grade": "10", "place": "shanghai", "location": "Shanghai / Online", "locationZh": "中国 · 上海 / 线上", "tags": ["Sports", "Media", "Gender Studies", "Community", "Writing"], "status": "open", "deadline": "", "commitment": "", "commitmentZh": "", "published": true, "order": 17, "id": "P17"}]}</script>
+<div class="ov" id="ov" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- reference data ---------- */
+const PLACES={
+  online:{ll:null,en:"Online",zh:"线上",r:"online"},
+  irvine:{ll:[33.68,-117.83],en:"Irvine, CA",zh:"美国 · 尔湾",r:"us"},
+  la:{ll:[34.05,-118.24],en:"Los Angeles",zh:"美国 · 洛杉矶",r:"us"},
+  newyork:{ll:[40.71,-74.0],en:"New York",zh:"美国 · 纽约",r:"us"},
+  albany:{ll:[42.65,-73.75],en:"Albany, NY",zh:"美国 · 奥尔巴尼",r:"us"},
+  virginia:{ll:[37.54,-77.43],en:"Virginia",zh:"美国 · 弗吉尼亚",r:"us"},
+  ohio:{ll:[39.96,-83.0],en:"Ohio",zh:"美国 · 俄亥俄",r:"us"},
+  us:{ll:[39.5,-98.35],en:"United States",zh:"美国",r:"us"},
+  canada:{ll:[45.42,-75.7],en:"Canada",zh:"加拿大",r:"ca"},
+  toronto:{ll:[43.65,-79.38],en:"Toronto",zh:"加拿大 · 多伦多",r:"ca"},
+  vancouver:{ll:[49.28,-123.12],en:"Vancouver",zh:"加拿大 · 温哥华",r:"ca"},
+  shanghai:{ll:[31.23,121.47],en:"Shanghai",zh:"中国 · 上海",r:"cn"},
+  beijing:{ll:[39.9,116.4],en:"Beijing",zh:"中国 · 北京",r:"cn"},
+  shenzhen:{ll:[22.54,114.06],en:"Shenzhen",zh:"中国 · 深圳",r:"cn"},
+  hongkong:{ll:[22.32,114.17],en:"Hong Kong",zh:"中国香港",r:"hk"},
+  sydney:{ll:[-33.87,151.21],en:"Sydney",zh:"澳大利亚 · 悉尼",r:"au"},
+  anz:{ll:[-33.87,151.21],en:"Australia / NZ",zh:"澳大利亚 / 新西兰",r:"au"},
+  auckland:{ll:[-36.85,174.76],en:"Auckland",zh:"新西兰 · 奥克兰",r:"nz"},
+  london:{ll:[51.5,-0.12],en:"London",zh:"英国 · 伦敦",r:"uk"},
+  uk:{ll:[52.5,-1.5],en:"United Kingdom",zh:"英国",r:"uk"},
+  vietnam:{ll:[21.03,105.85],en:"Vietnam",zh:"越南",r:"vn"},
+  singapore:{ll:[1.35,103.82],en:"Singapore",zh:"新加坡",r:"sg"},
+  tba:{ll:null,en:"Location to be announced",zh:"地点待公布",r:"tba"}
+};
+const REGIONS={online:["Online / Global","线上 / 全球"],us:["United States","美国"],ca:["Canada","加拿大"],cn:["Mainland China","中国大陆"],hk:["Hong Kong","中国香港"],au:["Australia","澳大利亚"],nz:["New Zealand","新西兰"],uk:["United Kingdom","英国"],vn:["Vietnam","越南"],sg:["Singapore","新加坡"]};
+const GROUPS=[
+  ["adm","Admissions & Strategy","升学与申请策略",["Admissions","Strategy","High School"]],
+  ["stem","STEM & Engineering","STEM 与工程",["STEM","Robotics","Engineering","Biology"]],
+  ["ai","AI & Technology","AI 与科技",["AI","Technology"]],
+  ["health","Pre-Med & Health","医学预科与健康",["Pre-Med","Health","Mental Health","Psychology","Wellness"]],
+  ["biz","Business & Finance","商科与金融",["Business","Finance","Career","Marketing"]],
+  ["media","Media & Writing","传媒与写作",["Media","Writing","Photography"]],
+  ["arts","Arts, Music & Design","艺术、音乐与设计",["Art","Music","Design"]],
+  ["hum","Humanities & Social Sciences","人文与社会科学",["Humanities","Policy","Gender Studies","Research"]],
+  ["sports","Sports","体育",["Sports"]],
+  ["env","Environment","环境与可持续",["Sustainability","Environment"]],
+  ["comm","Community, Education & Leadership","社区、教育与领导力",["Community","Leadership","Education"]]
+];
+const TAG_ZH={Admissions:"升学",Strategy:"策略","High School":"高中",STEM:"STEM",Robotics:"机器人",Engineering:"工程",Biology:"生物",AI:"AI",Technology:"科技","Pre-Med":"医学预科",Health:"健康","Mental Health":"心理健康",Psychology:"心理学",Wellness:"身心健康",Business:"商科",Finance:"金融",Career:"职业",Marketing:"市场营销",Media:"传媒",Writing:"写作",Photography:"摄影",Art:"艺术",Music:"音乐",Design:"设计",Humanities:"人文",Policy:"政策",Research:"研究","Gender Studies":"性别研究",Sports:"体育",Sustainability:"可持续",Environment:"环境",Community:"社区",Leadership:"领导力",Education:"教育"};
+const HIDE_TAGS=new Set(["Cross-Disciplinary","China","Australia","New Zealand"]);
+const TZS=[["America/New_York","ET (New York)"],["America/Chicago","CT (Chicago)"],["America/Los_Angeles","PT (Los Angeles)"],["America/Toronto","ET (Toronto)"],["Asia/Shanghai","China Time"],["Asia/Hong_Kong","Hong Kong Time"],["Australia/Sydney","Sydney Time"],["Pacific/Auckland","Auckland Time"],["Europe/London","UK Time"],["Asia/Ho_Chi_Minh","Vietnam Time"],["Asia/Singapore","Singapore Time"]];
+const STATUSES=["new","contacted","introduced","matched","archived"];
+
+/* ---------- strings ---------- */
+const S={en:{
+navEvents:"IGP Events",navProjects:"Student Projects",team:"Team workspace",eyebrow:"InGenius Prep · Community",h1:"IGP Community Hub",h1sub:"Official events and student-led projects, on one map",
+lede:"Find IGP admissions events near you, or join a project another IGP student is building. IGP reviews every application and makes the introduction.",
+stUp:"upcoming events",stOpen:"projects recruiting",stRegions:"regions",lgEv:"IGP events",lgPj:"Student projects",mapHint:"Tap a pin to see what's there",
+online:n=>`${n} online event${n===1?"":"s"} and project${""} not on the map`,onlineN:(e,p)=>`Online only: ${e} event${e===1?"":"s"}, ${p} project${p===1?"":"s"}`,
+tyAll:"All",tyEv:"Events",tyPj:"Projects",phSearch:"Search events, roles, topics…",allTopics:"All topics",allRegions:"All regions",allFormats:"Online & in person",fOnline:"Online",fOffline:"In person",reset:"Reset",
+evTitle:"IGP Official Events",evSub:"Times are shown in the event's own time zone and in yours.",vList:"Schedule",vCal:"Calendar",
+pjTitle:"Student Project Recruitment",pjSub:"Roles open on projects started by IGP students. You apply through IGP; we contact you before any introduction.",
+p1:"Apply",p1s:"Tell us who you are and why the role fits.",p2:"IGP contacts you",p2s:"A team member checks fit with you first.",p3:"Introduction",p3s:"We connect you with the project lead.",p4:"Matched",p4s:"You start working together.",
+foot:"InGenius Prep · IGP Community Hub",
+noUpcoming:"No upcoming events right now",noUpcomingS:"New events are added here as soon as they're scheduled. Past events are listed below.",
+noMatch:"Nothing matches these filters",noMatchS:"Try another topic or region, or reset the filters.",
+past:n=>`Past events (${n})`,pastBadge:"Ended",register:"Register",request:"Request details",details:"Details",apply:"Apply for this role",viaIgp:"IGP-mediated introduction",
+grade:g=>`Grade ${g}`,recruiting:"Recruiting",open:"Open",filled:"Role filled",deadline:"Apply by",commit:"Time",yourTime:"your time",tba:"Location to be announced",
+loading:"Loading…",slow:"The data is taking longer than usual to load. It will appear here once it arrives.",noData:"Event and project data isn't available in this view. Open the page while signed in to claude.ai.",
+dTopic:"Topic",dWhen:"When",dWhere:"Where",dFormat:"Format",dRole:"Role",dGrade:"Student",dLoc:"Location",dTags:"Areas",
+fName:"Full name",fEmail:"Email",fPhone:"Phone / WeChat",fGrade:"Grade",fContact:"IGP contact person",fContactS:"If you already work with an IGP counselor",fCity:"City / region",fNote:"Anything we should know?",
+fNoteEv:"What would you like to know about this event?",fNoteS:"Why this role? Relevant experience, links, availability.",
+privacy:"Your details go only to the IGP team. We never share them with the project lead without asking you first.",
+submit:"Submit",submitting:"Submitting…",cancel:"Cancel",sent:"Submitted. The IGP team will be in touch.",
+needSign:"Submitting needs a signed-in InGenius Prep account while this hub is in its team preview. Families: please contact your IGP counselor for now.",
+errReq:"Please fill in your name and a valid email.",errSave:"We couldn't save this. Check your connection and try again.",errPerm:"Your account can view this hub but can't submit. Ask the hub owner for Contributor access.",
+evForm:"Request event details",pjForm:"Apply for this role",
+adEyebrow:"Team workspace",adTitle:"Applications & content",atInbox:"Inbox",atEvents:"Events",atProjects:"Projects",
+st_new:"New",st_contacted:"Contacted",st_introduced:"Introduced",st_matched:"Matched / handled",st_archived:"Archived",
+allKinds:"Events & projects",kEv:"Event",kPj:"Project",searchApps:"Search name, email, project…",
+emptyInbox:"No applications yet",emptyInboxS:"Applications sent from event and project pages will land here.",
+owner:"Owner",ownerPh:"Who's following up",inote:"Internal note",save:"Save",saved:"Saved",submitted:"Submitted",
+locked:"The team workspace is for InGenius Prep editors. Ask the hub owner to add you as an Editor.",back:"Back to the hub",
+addEv:"Add event",addPj:"Add project",edit:"Edit",del:"Delete",confirmDel:"Delete for good?",yes:"Delete",no:"Keep",publish:"Published",draft:"Draft",
+cTitle:"Title",cWhen:"When",cWhere:"Where",cStatus:"Status",
+eTitle:"Title (English)",eTitleZh:"Title (Chinese)",eDate:"Date",eTime:"Start time",eTz:"Time zone",eFormat:"Format",ePlace:"Map location",eAddr:"Address (English)",eAddrZh:"Address (Chinese)",eTopic:"Topic (English)",eTopicZh:"Topic (Chinese)",eTags:"Tags",eTagsS:"Comma separated, e.g. Admissions, STEM",eReg:"Sign-up",eRegExt:"External registration link",eRegReq:"Request details through this hub",eUrl:"Registration link",ePub:"Show on the public hub",
+pName:"Project name (English)",pNameZh:"Project name (Chinese)",pRole:"Role (English)",pRoleZh:"Role (Chinese)",pSum:"Summary (English)",pSumZh:"Summary (Chinese)",pGrade:"Student grade",pLoc:"Location label (English)",pLocZh:"Location label (Chinese)",pStatus:"Recruiting status",pDeadline:"Apply-by date",pCommit:"Time commitment (English)",pCommitZh:"Time commitment (Chinese)",
+loginTitle:"Sign in to the team workspace",loginSub:"For the InGenius Prep team. Use the shared admin password.",loginName:"Your name",loginNameS:"Shown next to changes you make",loginPw:"Admin password",loginBtn:"Sign in",signingIn:"Signing in…",signedIn:"Signed in as",signOut:"Sign out",refresh:"Refresh",viewSite:"View public site",loadErr:"Couldn't load the workspace. Check your connection and refresh.",errGone:"This event or project is no longer listed. Refresh the page to see the latest.",errFilled:"This role has just been filled.",errPw:"That password is not correct.",errName:"Enter your name so the team can see who made each change.",errNoAdmin:"The admin password hasn't been set up yet. Add ADMIN_PASSWORD in Netlify's environment variables, then redeploy.",newEv:"New event",newPj:"New project",editEv:"Edit event",editPj:"Edit project",onlyEditors:"Only editors can change content."
+},zh:{
+navEvents:"IGP 官方活动",navProjects:"学生项目",team:"团队后台",eyebrow:"InGenius Prep · 社区",h1:"IGP 学生社区",h1sub:"官方活动与学生项目，一张地图看全",
+lede:"查找你附近的 IGP 升学活动，或加入其他 IGP 学生发起的项目。每份申请都由 IGP 团队审核并负责牵线介绍。",
+stUp:"场即将举行的活动",stOpen:"个项目正在招募",stRegions:"个地区",lgEv:"IGP 活动",lgPj:"学生项目",mapHint:"点击地图标记查看详情",
+onlineN:(e,p)=>`仅线上：${e} 场活动，${p} 个项目`,
+tyAll:"全部",tyEv:"活动",tyPj:"项目",phSearch:"搜索活动、岗位、主题…",allTopics:"全部主题",allRegions:"全部地区",allFormats:"线上与线下",fOnline:"线上",fOffline:"线下",reset:"重置",
+evTitle:"IGP 官方活动",evSub:"时间同时显示活动当地时区与你所在的时区。",vList:"日程",vCal:"日历",
+pjTitle:"学生项目招募",pjSub:"IGP 学生发起的项目正在招募伙伴。申请统一经由 IGP，我们会先联系你，再安排介绍。",
+p1:"提交申请",p1s:"介绍你自己，以及为什么适合这个岗位。",p2:"IGP 联系你",p2s:"团队成员先与你确认匹配度。",p3:"牵线介绍",p3s:"我们为你和项目负责人建立联系。",p4:"匹配成功",p4s:"开始合作。",
+foot:"InGenius Prep · IGP 学生社区",
+noUpcoming:"目前没有即将举行的活动",noUpcomingS:"新活动排期确定后会第一时间更新在这里。往期活动见下方。",
+noMatch:"没有符合筛选条件的内容",noMatchS:"换个主题或地区试试，或者重置筛选。",
+past:n=>`往期活动（${n}）`,pastBadge:"已结束",register:"立即报名",request:"咨询活动详情",details:"详情",apply:"申请该岗位",viaIgp:"由 IGP 牵线介绍",
+grade:g=>`${g} 年级`,recruiting:"招募岗位",open:"招募中",filled:"已招满",deadline:"截止",commit:"时间投入",yourTime:"你的时间",tba:"地点待公布",
+loading:"加载中…",slow:"数据加载比平时慢，加载完成后会自动显示。",noData:"当前视图无法读取活动与项目数据，请登录 claude.ai 后打开本页。",
+dTopic:"主题",dWhen:"时间",dWhere:"地点",dFormat:"形式",dRole:"岗位",dGrade:"发起学生",dLoc:"所在地",dTags:"领域",
+fName:"姓名",fEmail:"邮箱",fPhone:"电话 / 微信",fGrade:"年级",fContact:"IGP 联系人",fContactS:"如果你已有对接的 IGP 顾问",fCity:"所在城市 / 地区",fNote:"还有什么想告诉我们的？",
+fNoteEv:"你想了解这场活动的哪些信息？",fNoteS:"为什么想加入？相关经历、作品链接、可投入的时间。",
+privacy:"你的信息只会提供给 IGP 团队。未经你同意，我们不会转给项目负责人。",
+submit:"提交",submitting:"提交中…",cancel:"取消",sent:"已提交，IGP 团队会尽快与你联系。",
+needSign:"本社区目前处于团队预览阶段，提交需要登录 InGenius Prep 账号。家长和学生请暂时通过你的 IGP 顾问联系我们。",
+errReq:"请填写姓名和有效的邮箱。",errSave:"保存失败，请检查网络后重试。",errPerm:"你的账号可以浏览但不能提交，请向页面所有者申请 Contributor 权限。",
+evForm:"咨询活动详情",pjForm:"申请该岗位",
+adEyebrow:"团队后台",adTitle:"申请与内容管理",atInbox:"申请收件箱",atEvents:"活动",atProjects:"项目",
+st_new:"新申请",st_contacted:"已联系",st_introduced:"已介绍",st_matched:"已匹配 / 已处理",st_archived:"已归档",
+allKinds:"活动与项目",kEv:"活动",kPj:"项目",searchApps:"搜索姓名、邮箱、项目…",
+emptyInbox:"还没有申请",emptyInboxS:"活动和项目页面提交的申请会出现在这里。",
+owner:"跟进人",ownerPh:"谁负责跟进",inote:"内部备注",save:"保存",saved:"已保存",submitted:"提交于",
+locked:"团队后台仅限 InGenius Prep 编辑者使用。请联系页面所有者将你添加为 Editor。",back:"返回社区首页",
+addEv:"新增活动",addPj:"新增项目",edit:"编辑",del:"删除",confirmDel:"确定永久删除？",yes:"删除",no:"保留",publish:"已发布",draft:"草稿",
+cTitle:"标题",cWhen:"时间",cWhere:"地点",cStatus:"状态",
+eTitle:"标题（英文）",eTitleZh:"标题（中文）",eDate:"日期",eTime:"开始时间",eTz:"时区",eFormat:"形式",ePlace:"地图位置",eAddr:"地址（英文）",eAddrZh:"地址（中文）",eTopic:"主题（英文）",eTopicZh:"主题（中文）",eTags:"标签",eTagsS:"用英文逗号分隔，如 Admissions, STEM",eReg:"报名方式",eRegExt:"外部报名链接",eRegReq:"在本站咨询详情",eUrl:"报名链接",ePub:"在社区首页展示",
+pName:"项目名称（英文）",pNameZh:"项目名称（中文）",pRole:"岗位（英文）",pRoleZh:"岗位（中文）",pSum:"简介（英文）",pSumZh:"简介（中文）",pGrade:"学生年级",pLoc:"所在地（英文）",pLocZh:"所在地（中文）",pStatus:"招募状态",pDeadline:"申请截止日期",pCommit:"时间投入（英文）",pCommitZh:"时间投入（中文）",
+loginTitle:"登录团队后台",loginSub:"仅供 InGenius Prep 团队使用，请输入团队共用的管理员密码。",loginName:"你的名字",loginNameS:"会显示在你做的修改旁边",loginPw:"管理员密码",loginBtn:"登录",signingIn:"登录中…",signedIn:"当前登录：",signOut:"退出登录",refresh:"刷新",viewSite:"查看公开页面",loadErr:"后台数据加载失败，请检查网络后刷新。",errGone:"该活动或项目已下线，请刷新页面查看最新内容。",errFilled:"这个岗位刚刚招满了。",errPw:"密码不正确。",errName:"请填写你的名字，方便团队看到每项修改是谁做的。",errNoAdmin:"管理员密码还没有设置。请在 Netlify 的环境变量里添加 ADMIN_PASSWORD，然后重新部署。",newEv:"新增活动",newPj:"新增项目",editEv:"编辑活动",editPj:"编辑项目",onlyEditors:"只有编辑者可以修改内容。"
+}};
+
+/* ---------- state ---------- */
+const st={lang:"en",type:"all",q:"",topic:"",region:"",format:"",view:"list",cal:null,events:null,projects:null,apps:null,
+  db:null,user:null,uid:null,canEdit:false,canWrite:null,dataState:"loading",adminTab:"inbox",aStatus:"",aKind:"",aQ:"",pinKey:null};
+const SNAP=JSON.parse(document.getElementById("hub-data").textContent);
+st.events=SNAP.events;st.projects=SNAP.projects;st.dataState="ready";st.token=null;st.me="";st.adminContent=false;st.adminErr=false;
+try{const sv=JSON.parse(localStorage.getItem("igpHubSession")||"null");if(sv&&sv.token){st.token=sv.token;st.me=sv.name||""}}catch(e){}
+async function api(path,opts={}){
+  const headers={"content-type":"application/json"};if(st.token)headers.authorization="Bearer "+st.token;
+  const r=await fetch(path,{method:opts.method||"GET",headers,body:opts.body?JSON.stringify(opts.body):undefined});
+  let d=null;try{d=await r.json()}catch(e){}
+  if(r.status===401&&st.token&&!opts.login){signOut();}
+  if(!r.ok){const e=new Error((d&&d.error)||("HTTP "+r.status));e.status=r.status;throw e}
+  return d;
+}
+try{const l=localStorage.getItem("igpHubLang");if(l==="zh"||l==="en")st.lang=l;else if((navigator.language||"").toLowerCase().startsWith("zh"))st.lang="zh";}catch(e){}
+const t=(k,...a)=>{const v=S[st.lang][k]??S.en[k];return typeof v==="function"?v(...a):v};
+const zh=()=>st.lang==="zh";
+const L=(o,k)=>zh()?(o[k+"Zh"]||o[k]||""):(o[k]||o[k+"Zh"]||"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const locale=()=>zh()?"zh-CN":"en-US";
+const userTz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/* ---------- time helpers ---------- */
+function tzOffset(ts,tz){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(ts)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-ts;}
+function zonedToUtc(date,time,tz){const [y,m,d]=date.split("-").map(Number);const [hh,mm]=(time||"00:00").split(":").map(Number);const g=Date.UTC(y,m-1,d,hh,mm);let u=g-tzOffset(g,tz);u=g-tzOffset(u,tz);return new Date(u).toISOString();}
+function utcToZoned(iso,tz){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(iso)).map(x=>[x.type,x.value]));return{date:`${p.year}-${p.month}-${p.day}`,time:`${p.hour%24<10?"0"+(p.hour%24):p.hour%24}:${p.minute}`};}
+const fmt=(iso,tz,o)=>new Intl.DateTimeFormat(locale(),Object.assign({timeZone:tz},o)).format(new Date(iso));
+const TZ_ZH={"America/New_York":"美东时间","America/Toronto":"美东时间","America/Chicago":"美中时间","America/Los_Angeles":"美西时间","America/Vancouver":"美西时间","Asia/Shanghai":"北京时间","Asia/Hong_Kong":"香港时间","Australia/Sydney":"悉尼时间","Pacific/Auckland":"奥克兰时间","Europe/London":"英国时间","Asia/Ho_Chi_Minh":"越南时间","Asia/Singapore":"新加坡时间"};
+const timeIn=(iso,tz)=>zh()?((TZ_ZH[tz]?TZ_ZH[tz]+" ":"")+fmt(iso,tz,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})):fmt(iso,tz,{hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+const isPast=e=>new Date(e.start).getTime()+3*3600e3<Date.now();
+
+/* ---------- derived ---------- */
+const visTags=tags=>(tags||[]).filter(x=>!HIDE_TAGS.has(x));
+const tagLabel=x=>zh()?(TAG_ZH[x]||x):x;
+const groupsOf=tags=>GROUPS.filter(g=>(tags||[]).some(x=>g[3].includes(x))).map(g=>g[0]);
+const regionOf=o=>(PLACES[o.place]||PLACES.tba).r;
+const placeLabel=o=>{const p=PLACES[o.place];return p?(zh()?p.zh:p.en):""};
+function pubEvents(){return(st.events||[]).filter(e=>e.published!==false&&e.start)}
+function pubProjects(){return(st.projects||[]).filter(p=>p.published!==false)}
+function match(o,kind){
+  if(st.topic&&!groupsOf(o.tags).includes(st.topic))return false;
+  if(st.region&&regionOf(o)!==st.region&&!(st.region==="online"&&(o.format==="online"||/online/i.test(o.location||""))))return false;
+  if(st.format&&kind==="ev"&&o.format!==st.format)return false;
+  if(st.pinKey&&o.place!==st.pinKey&&!(st.pinKey.split("|").includes(o.place)))return false;
+  if(st.q){const hay=[o.title,o.titleZh,o.name,o.nameZh,o.role,o.roleZh,o.summary,o.summaryZh,o.topic,o.topicZh,o.location,o.locationZh,o.address,(o.tags||[]).join(" "),placeLabel(o)].join(" ").toLowerCase();if(!st.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w)))return false;}
+  return true;
+}
+
+/* ---------- i18n apply ---------- */
+function applyLang(){
+  document.documentElement.lang=zh()?"zh-CN":"en";
+  document.title=zh()?"IGP 学生社区":"IGP Community Hub";
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph)});
+  $("lang-en").setAttribute("aria-pressed",String(!zh()));$("lang-zh").setAttribute("aria-pressed",String(zh()));
+  fillFilters();renderAll();
+}
+function fillFilters(){
+  const ft=$("f-topic"),fr=$("f-region"),ff=$("f-format");
+  ft.innerHTML=`<option value="">${esc(t("allTopics"))}</option>`+GROUPS.map(g=>`<option value="${g[0]}">${esc(zh()?g[2]:g[1])}</option>`).join("");
+  fr.innerHTML=`<option value="">${esc(t("allRegions"))}</option>`+Object.entries(REGIONS).map(([k,v])=>`<option value="${k}">${esc(zh()?v[1]:v[0])}</option>`).join("");
+  ff.innerHTML=`<option value="">${esc(t("allFormats"))}</option><option value="online">${esc(t("fOnline"))}</option><option value="offline">${esc(t("fOffline"))}</option>`;
+  ft.value=st.topic;fr.value=st.region;ff.value=st.format;
+}
+
+/* ---------- map ---------- */
+const proj=(lat,lng)=>[500+lng*1000/360,220-(lat-13)*1000/360];
+(function grat(){let s="";for(let lng=-150;lng<=180;lng+=30){const x=500+lng*1000/360;s+=`<line x1="${x}" y1="18" x2="${x}" y2="422"/>`}for(let lat=-30;lat<=60;lat+=30){const y=proj(lat,0)[1];s+=`<line x1="0" y1="${y}" x2="1000" y2="${y}"/>`}$("grat").innerHTML=s})();
+function renderMap(){
+  const items=[];
+  if(st.type!=="pj")pubEvents().filter(e=>!isPast(e)||true).forEach(e=>items.push({k:"ev",o:e}));
+  if(st.type!=="ev")pubProjects().forEach(p=>items.push({k:"pj",o:p}));
+  let onE=0,onP=0;const pts=[];
+  items.forEach(it=>{const p=PLACES[it.o.place];if(!p||!p.ll){if(it.o.place==="online"){it.k==="ev"?onE++:onP++}return}const [x,y]=proj(p.ll[0],p.ll[1]);pts.push({x,y,...it})});
+  const cl=[];pts.forEach(p=>{let c=cl.find(c=>Math.hypot(c.x-p.x,c.y-p.y)<13);if(!c){c={x:p.x,y:p.y,items:[]};cl.push(c)}c.items.push(p)});
+  $("pins").innerHTML=cl.map((c,i)=>{const n=c.items.length,hasE=c.items.some(x=>x.k==="ev"),hasP=c.items.some(x=>x.k==="pj");const k=hasE?"ev":"pj";const r=n>1?9:6;const places=[...new Set(c.items.map(x=>x.o.place))].join("|");
+    return `<g class="pin${st.pinKey===places?" on":""}" data-c="${i}" tabindex="0" role="button" aria-label="${esc(c.items.map(x=>L(x.o,x.k==="ev"?"title":"name")).join(", "))}"><circle class="halo ${k}" cx="${c.x}" cy="${c.y}" r="7"/>${hasE&&hasP?`<circle class="pj" cx="${c.x}" cy="${c.y}" r="${r+3}"/>`:""}<circle class="${k}" cx="${c.x}" cy="${c.y}" r="${r}"/>${n>1?`<text x="${c.x}" y="${c.y}">${n}</text>`:""}</g>`}).join("");
+  $("pins")._cl=cl;
+  $("map-online").textContent=t("onlineN",onE,onP);
+}
+function openPop(i){
+  const c=$("pins")._cl[i];if(!c)return;const pop=$("pop"),box=$("atlas").getBoundingClientRect(),svg=$("map").getBoundingClientRect();
+  const sx=svg.width/1000,sy=svg.height/404;let left=(c.x)*sx+12,top=(c.y-18)*sy+8;
+  const names=[...new Set(c.items.map(x=>placeLabel(x.o)))].join(" · ");
+  pop.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><h4>${esc(names)}</h4><ul>${c.items.map((x,j)=>`<li><button type="button" data-j="${j}"><i class="dot ${x.k}"></i><span>${esc(L(x.o,x.k==="ev"?"title":"name"))}${x.k==="ev"&&isPast(x.o)?` <small style="color:var(--muted)">· ${esc(t("pastBadge"))}</small>`:""}</span></button></li>`).join("")}</ul>`;
+  pop.hidden=false;const pw=pop.offsetWidth;if(left+pw>box.width-8)left=Math.max(8,c.x*sx-pw-12);if(top+pop.offsetHeight>box.height-40)top=Math.max(8,box.height-40-pop.offsetHeight);
+  pop.style.left=left+"px";pop.style.top=top+"px";
+  pop.querySelector(".x").onclick=()=>{pop.hidden=true};
+  pop.querySelectorAll("li button").forEach(b=>b.onclick=()=>{const x=c.items[+b.dataset.j];openDetail(x.k,x.o.id)});
+}
+$("pins").addEventListener("click",e=>{const g=e.target.closest(".pin");if(g)openPop(+g.dataset.c)});
+$("pins").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest(".pin");if(g){e.preventDefault();openPop(+g.dataset.c)}}});
+
+/* ---------- events ---------- */
+function stateBlock(){
+  if(st.dataState==="loading")return `<div class="empty">${esc(t("loading"))}</div>`;
+  if(st.dataState==="slow")return `<div class="empty">${esc(t("slow"))}</div>`;
+  if(st.dataState==="none")return `<div class="empty">${esc(t("noData"))}</div>`;
+  return "";
+}
+function evRow(e){
+  const past=isPast(e),tz=e.tz||"America/New_York";
+  const own=timeIn(e.start,tz),mine=timeIn(e.start,userTz),same=tzOffset(Date.parse(e.start),tz)===tzOffset(Date.parse(e.start),userTz);
+  const where=e.format==="online"?t("fOnline"):(L(e,"address")||(PLACES[e.place]&&PLACES[e.place].ll?placeLabel(e):t("tba")));
+  const cta=past?`<span class="badge b-past">${esc(t("pastBadge"))}</span>`:(e.registration==="external"&&e.url?`<a class="btn ev" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t("register"))} ↗</a>`:`<button class="btn" type="button" data-req="${esc(e.id)}">${esc(t("request"))}</button>`);
+  return `<article class="ev-row${past?" past":""}">
+    <div class="date"><div class="m">${esc(fmt(e.start,tz,{month:"short"}))}</div><div class="d">${esc(fmt(e.start,tz,{day:"numeric"}).replace(/\D/g,""))}</div><div class="w">${esc(fmt(e.start,tz,{weekday:"short"}))}</div></div>
+    <div style="min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="badge ${e.format==="online"?"b-online":"b-offline"}">${esc(e.format==="online"?t("fOnline"):t("fOffline"))}</span><span style="font-size:13px;color:var(--muted)">${esc(L(e,"topic"))}</span></div>
+      <h3 style="margin-top:6px"><button type="button" data-ev="${esc(e.id)}">${esc(L(e,"title"))}</button></h3>
+      <div class="meta"><span class="tm">${esc(own)}${same?"":` · ${esc(mine)} ${esc(t("yourTime"))}`}</span><span>${esc(where)}</span></div></div>
+    <div class="act">${cta}</div></article>`;
+}
+function renderEvents(){
+  const body=$("ev-body"),sec=$("events");
+  sec.hidden=st.type==="pj";
+  const s=stateBlock();if(s){body.innerHTML=s;$("ev-count").textContent="";return}
+  const all=pubEvents().filter(e=>match(e,"ev")).sort((a,b)=>a.start.localeCompare(b.start));
+  const up=all.filter(e=>!isPast(e)),past=all.filter(isPast).reverse();
+  $("ev-count").textContent=up.length+" / "+all.length;
+  if(st.view==="cal"){body.innerHTML=calendar(all);return}
+  const filtered=st.q||st.topic||st.region||st.format||st.pinKey;
+  let h="";
+  if(!all.length)h=`<div class="empty"><b>${esc(t("noMatch"))}</b>${esc(t("noMatchS"))}</div>`;
+  else{
+    h=up.length?`<div class="sched">${up.map(evRow).join("")}</div>`:`<div class="empty"><b>${esc(t("noUpcoming"))}</b>${esc(t("noUpcomingS"))}</div>`;
+    if(past.length)h+=`<details class="past-wrap"${!up.length||filtered?" open":""}><summary>${esc(t("past",past.length))}</summary><div class="sched">${past.map(evRow).join("")}</div></details>`;
+  }
+  body.innerHTML=h;
+}
+function calendar(list){
+  if(!st.cal){const now=new Date();st.cal=new Date(now.getFullYear(),now.getMonth(),1)}
+  const y=st.cal.getFullYear(),m=st.cal.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
+  const dows=[...Array(7)].map((_,i)=>new Intl.DateTimeFormat(locale(),{weekday:"short"}).format(new Date(2026,1,1+i)));
+  const today=new Date();let cells="";
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);
+    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const evs=list.filter(e=>utcToZoned(e.start,userTz).date===key);
+    const isT=d.toDateString()===today.toDateString();
+    cells+=`<div class="cell${d.getMonth()!==m?" out":""}${isT?" today":""}"><span class="n">${d.getDate()}</span>${evs.map(e=>`<button type="button" data-ev="${esc(e.id)}" class="${isPast(e)?"past":""}" title="${esc(L(e,"title"))}">${esc(fmt(e.start,userTz,{hour:"numeric",minute:"2-digit"}))} ${esc(L(e,"title"))}</button>`).join("")}</div>`}
+  return `<div class="cal"><div class="cal-head"><button class="btn sm" type="button" id="cal-prev" aria-label="Previous month">‹</button><b>${esc(new Intl.DateTimeFormat(locale(),{year:"numeric",month:"long"}).format(first))}</b><button class="btn sm" type="button" id="cal-next" aria-label="Next month">›</button><span style="margin-left:auto;font-size:12px;color:var(--muted)">${esc(userTz)}</span></div><div class="cal-grid">${dows.map(d=>`<div class="dow">${esc(d)}</div>`).join("")}${cells}</div></div>`;
+}
+
+/* ---------- projects ---------- */
+function renderProjects(){
+  const body=$("pj-body");$("projects").hidden=st.type==="ev";
+  const s=stateBlock();if(s){body.innerHTML=s;$("pj-count").textContent="";return}
+  const all=pubProjects().filter(p=>match(p,"pj")).sort((a,b)=>(a.status==="filled")-(b.status==="filled")||(a.order||0)-(b.order||0)||String(a.id).localeCompare(String(b.id)));
+  $("pj-count").textContent=String(all.length);
+  if(!all.length){body.innerHTML=`<div class="empty"><b>${esc(t("noMatch"))}</b>${esc(t("noMatchS"))}</div>`;return}
+  body.innerHTML=`<div class="board">${all.map(p=>{const filled=p.status==="filled";return `<article class="pcard">
+    <div class="loc"><span>${esc(L(p,"location")||placeLabel(p))}</span><span class="mono">${p.grade?esc(t("grade",p.grade)):""}</span></div>
+    <h3><button type="button" data-pj="${esc(p.id)}">${esc(L(p,"name"))}</button></h3>
+    <div class="role"><b>${esc(t("recruiting"))}</b>${esc(L(p,"role"))}</div>
+    <p>${esc(L(p,"summary"))}</p>
+    ${(p.deadline||p.commitment)?`<div class="facts">${p.deadline?`<span>${esc(t("deadline"))} <span class="mono">${esc(p.deadline)}</span></span>`:""}${p.commitment?`<span>${esc(t("commit"))}: ${esc(L(p,"commitment"))}</span>`:""}</div>`:""}
+    <div class="tags">${visTags(p.tags).slice(0,5).map(x=>`<span class="tag">${esc(tagLabel(x))}</span>`).join("")}</div>
+    <div class="foot"><span class="badge ${filled?"b-filled":"b-open"}">${esc(filled?t("filled"):t("open"))}</span>${filled?"":`<button class="btn pj sm" type="button" data-apply="${esc(p.id)}">${esc(t("apply"))}</button>`}</div>
+  </article>`}).join("")}</div>`;
+}
+function renderStats(){
+  if(!st.events&&!st.projects){["st-ev","st-pj","st-rg"].forEach(i=>$(i).textContent="–");return}
+  const ev=pubEvents(),pj=pubProjects();
+  $("st-ev").textContent=ev.filter(e=>!isPast(e)).length;
+  $("st-pj").textContent=pj.filter(p=>p.status!=="filled").length;
+  const rg=new Set([...ev,...pj].map(regionOf).filter(r=>r!=="online"&&r!=="tba"));$("st-rg").textContent=rg.size;
+}
+function renderAll(){renderStats();renderMap();renderEvents();renderProjects();if(!$("admin").hidden)renderAdmin();$("team-btn").hidden=!st.token;}
+
+/* ---------- overlay: detail + form ---------- */
+function closeOv(){$("ov").hidden=true;$("ov").innerHTML="";document.body.style.overflow=""}
+function openOv(html,cls){const ov=$("ov");ov.innerHTML=`<div class="sheet ${cls||""}" role="dialog" aria-modal="true"><div class="bar"></div><button class="close" type="button" aria-label="Close">×</button><div class="in">${html}</div></div>`;ov.hidden=false;document.body.style.overflow="hidden";ov.querySelector(".close").onclick=closeOv;setTimeout(()=>{const f=ov.querySelector("input,button.btn");f&&f.focus()},30)}
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("ov").hidden)closeOv();$("pop").hidden=true}});
+function find(k,id){return((k==="ev"?st.events:st.projects)||[]).find(x=>x.id===id)}
+function openDetail(k,id){
+  $("pop").hidden=true;const o=find(k,id);if(!o)return;
+  if(k==="ev"){const tz=o.tz||"America/New_York",past=isPast(o);
+    const when=fmt(o.start,tz,{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" · "+timeIn(o.start,tz);
+    const mine=fmt(o.start,userTz,{month:"short",day:"numeric"})+" "+timeIn(o.start,userTz);
+    const cta=past?`<span class="badge b-past">${esc(t("pastBadge"))}</span>`:(o.registration==="external"&&o.url?`<a class="btn ev" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(t("register"))} ↗</a>`:`<button class="btn ev" type="button" data-req="${esc(o.id)}">${esc(t("request"))}</button>`);
+    openOv(`<div class="eyebrow">${esc(t("evTitle"))}</div><h2>${esc(L(o,"title"))}</h2>
+    <dl class="kv"><dt>${esc(t("dWhen"))}</dt><dd>${esc(when)}<br><small style="color:var(--muted)">${esc(mine)} · ${esc(t("yourTime"))}</small></dd>
+    <dt>${esc(t("dFormat"))}</dt><dd>${esc(o.format==="online"?t("fOnline"):t("fOffline"))}</dd>
+    <dt>${esc(t("dWhere"))}</dt><dd>${esc(o.format==="online"?t("fOnline"):(L(o,"address")||(PLACES[o.place]&&PLACES[o.place].ll?placeLabel(o):t("tba"))))}</dd>
+    <dt>${esc(t("dTopic"))}</dt><dd>${esc(L(o,"topic"))}</dd>
+    <dt>${esc(t("dTags"))}</dt><dd><div class="tags" style="margin:0">${visTags(o.tags).map(x=>`<span class="tag">${esc(tagLabel(x))}</span>`).join("")}</div></dd></dl>${cta}`);
+  }else{const filled=o.status==="filled";
+    openOv(`<div class="eyebrow">${esc(t("pjTitle"))}</div><h2>${esc(L(o,"name"))}</h2>
+    <dl class="kv"><dt>${esc(t("dRole"))}</dt><dd><b>${esc(L(o,"role"))}</b></dd>
+    <dt>${esc(t("dLoc"))}</dt><dd>${esc(L(o,"location")||placeLabel(o))}</dd>
+    ${o.grade?`<dt>${esc(t("dGrade"))}</dt><dd>${esc(t("grade",o.grade))}</dd>`:""}
+    ${o.deadline?`<dt>${esc(t("deadline"))}</dt><dd class="mono">${esc(o.deadline)}</dd>`:""}
+    ${o.commitment?`<dt>${esc(t("commit"))}</dt><dd>${esc(L(o,"commitment"))}</dd>`:""}
+    <dt>${esc(t("dTags"))}</dt><dd><div class="tags" style="margin:0">${visTags(o.tags).map(x=>`<span class="tag">${esc(tagLabel(x))}</span>`).join("")}</div></dd></dl>
+    <p style="margin:0 0 18px">${esc(L(o,"summary"))}</p>
+    ${filled?`<span class="badge b-filled">${esc(t("filled"))}</span>`:`<button class="btn pj" type="button" data-apply="${esc(o.id)}">${esc(t("apply"))}</button> <small style="color:var(--muted);margin-left:8px">${esc(t("viaIgp"))}</small>`}`,"pj");
+  }
+}
+function openForm(k,id){
+  const o=find(k,id);if(!o)return;
+  const blocked=false;
+  const gradeOpts=["","6","7","8","9","10","11","12","Gap / college"].map(g=>`<option value="${g}">${g}</option>`).join("");
+  openOv(`<div class="eyebrow">${esc(k==="ev"?t("evForm"):t("pjForm"))}</div><h2>${esc(L(o,k==="ev"?"title":"name"))}</h2>
+  ${k==="pj"?`<p style="margin:6px 0 0;color:var(--muted)">${esc(t("dRole"))}: ${esc(L(o,"role"))}</p>`:""}
+  ${blocked?`<p class="empty" style="text-align:left;margin-top:16px">${esc(t("needSign"))}</p>`:""}
+  <form class="f" id="apply-form" novalidate style="margin-top:16px"><input type="text" id="a-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <div class="two"><label>${esc(t("fName"))}<input id="a-name" autocomplete="name" required></label><label>${esc(t("fEmail"))}<input id="a-email" type="email" autocomplete="email" required></label></div>
+    <div class="two"><label>${esc(t("fPhone"))}<input id="a-phone" autocomplete="tel"></label><label>${esc(t("fGrade"))}<select id="a-grade">${gradeOpts}</select></label></div>
+    <div class="two"><label>${esc(t("fCity"))}<input id="a-city"></label><label>${esc(t("fContact"))} <small>${esc(t("fContactS"))}</small><input id="a-contact"></label></div>
+    <label>${esc(t("fNote"))} <small>${esc(k==="ev"?t("fNoteEv"):t("fNoteS"))}</small><textarea id="a-note"></textarea></label>
+    <p class="note">${esc(t("privacy"))}</p><p class="err" id="a-err" hidden></p>
+    <div class="row"><button class="btn ghost" type="button" id="a-cancel">${esc(t("cancel"))}</button><button class="btn ${k==="ev"?"ev":"pj"}" type="submit" id="a-submit"${blocked?" disabled":""}>${esc(t("submit"))}</button></div>
+  </form>`,k==="pj"?"pj":"");
+  $("a-cancel").onclick=closeOv;
+  $("apply-form").onsubmit=async ev=>{ev.preventDefault();const err=$("a-err");err.hidden=true;
+    const v=id=>$(id).value.trim();const name=v("a-name"),email=v("a-email");
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent=t("errReq");err.hidden=false;return}
+    const btn=$("a-submit");btn.disabled=true;btn.textContent=t("submitting");
+    try{await api("/api/apply",{method:"POST",body:{website:$("a-bot").value,kind:k,itemId:o.id,name,email,phone:v("a-phone"),grade:v("a-grade"),city:v("a-city"),igpContact:v("a-contact"),note:v("a-note"),lang:st.lang}});closeOv();toast(t("sent"))}
+    catch(e){err.textContent=t({400:"errReq",404:"errGone",409:"errFilled"}[e.status]||"errSave");err.hidden=false;btn.disabled=false;btn.textContent=t("submit")}
+  };
+}
+let toastT;function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3200)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ev],[data-pj],[data-req],[data-apply]");if(!b)return;
+  if(b.dataset.ev)openDetail("ev",b.dataset.ev);else if(b.dataset.pj)openDetail("pj",b.dataset.pj);
+  else if(b.dataset.req)openForm("ev",b.dataset.req);else if(b.dataset.apply)openForm("pj",b.dataset.apply);
+});
+document.addEventListener("click",e=>{if(e.target.id==="cal-prev"){st.cal=new Date(st.cal.getFullYear(),st.cal.getMonth()-1,1);renderEvents()}if(e.target.id==="cal-next"){st.cal=new Date(st.cal.getFullYear(),st.cal.getMonth()+1,1);renderEvents()}});
+document.addEventListener("click",e=>{if(!e.target.closest("#atlas"))$("pop").hidden=true});
+
+/* ---------- filter controls ---------- */
+function setType(v){st.type=v;["all","ev","pj"].forEach(x=>$("ty-"+x).setAttribute("aria-pressed",String(x===v)));renderAll()}
+["all","ev","pj"].forEach(x=>$("ty-"+x).onclick=()=>setType(x));
+$("q").addEventListener("input",e=>{st.q=e.target.value.trim();renderEvents();renderProjects()});
+$("f-topic").onchange=e=>{st.topic=e.target.value;renderAll()};
+$("f-region").onchange=e=>{st.region=e.target.value;renderAll()};
+$("f-format").onchange=e=>{st.format=e.target.value;renderAll()};
+$("f-reset").onclick=()=>{Object.assign(st,{q:"",topic:"",region:"",format:"",pinKey:null});$("q").value="";fillFilters();setType("all")};
+$("vw-list").onclick=()=>{st.view="list";$("vw-list").setAttribute("aria-pressed","true");$("vw-cal").setAttribute("aria-pressed","false");renderEvents()};
+$("vw-cal").onclick=()=>{st.view="cal";$("vw-cal").setAttribute("aria-pressed","true");$("vw-list").setAttribute("aria-pressed","false");renderEvents()};
+function setLang(l){st.lang=l;try{localStorage.setItem("igpHubLang",l)}catch(e){}applyLang()}
+$("lang-en").onclick=()=>setLang("en");$("lang-zh").onclick=()=>setLang("zh");
+
+/* ---------- admin ---------- */
+function flatApps(){return [...(st.apps||[])].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))}
+function renderAdmin(){
+  const body=$("admin-body");
+  ["inbox","events","projects"].forEach(x=>$("at-"+x).setAttribute("aria-selected",String(st.adminTab===x)));
+  const bar=$("admin-bar"),tabs=$("admin-tabs");
+  if(!st.token){bar.hidden=true;tabs.hidden=true;return renderLogin(body)}
+  bar.hidden=false;tabs.hidden=false;
+  bar.innerHTML=`<span>${esc(t("signedIn"))} <b>${esc(st.me)}</b></span><button class="btn sm" type="button" id="ad-refresh">${esc(t("refresh"))}</button><a class="btn sm ghost" href="#">${esc(t("viewSite"))}</a><button class="btn sm ghost" type="button" id="ad-out">${esc(t("signOut"))}</button>`;
+  $("ad-refresh").onclick=()=>loadAdmin();$("ad-out").onclick=()=>signOut();
+  if(st.adminErr){body.innerHTML=`<div class="empty">${esc(t("loadErr"))}</div>`;return}
+  if(st.adminTab==="inbox")return renderInbox(body);
+  return renderContent(body,st.adminTab);
+}
+function renderInbox(body){
+  const all=flatApps();
+  const counts=Object.fromEntries(STATUSES.map(s=>[s,all.filter(a=>(a.status||"new")===s).length]));
+  let list=all.filter(a=>(!st.aStatus||(a.status||"new")===st.aStatus)&&(!st.aKind||a.kind===st.aKind));
+  if(st.aQ){const q=st.aQ.toLowerCase();list=list.filter(a=>[a.name,a.email,a.itemName,a.itemNameZh,a.owner,a.city].join(" ").toLowerCase().includes(q))}
+  const focus=document.activeElement&&document.activeElement.id;
+  body.innerHTML=`<div class="pipe">${STATUSES.map(s=>`<button type="button" class="s-${s}" data-ast="${s}" aria-pressed="${st.aStatus===s}"><b>${counts[s]}</b><small>${esc(t("st_"+s))}</small></button>`).join("")}</div>
+  <div class="afilt"><select id="ak"><option value="">${esc(t("allKinds"))}</option><option value="ev">${esc(t("kEv"))}</option><option value="pj">${esc(t("kPj"))}</option></select><input id="aq" type="search" placeholder="${esc(t("searchApps"))}" value="${esc(st.aQ)}"></div>
+  ${st.apps===null?`<div class="empty">${esc(t("loading"))}</div>`:!list.length?`<div class="empty"><b>${esc(t("emptyInbox"))}</b>${esc(t("emptyInboxS"))}</div>`:
+  `<div class="apps">${list.map(a=>{const s=a.status||"new";const key=a.id;return `<article class="app">
+    <div style="min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${s}">${esc(t("st_"+s))}</span><span class="badge ${a.kind==="ev"?"b-online":"b-open"}">${esc(a.kind==="ev"?t("kEv"):t("kPj"))}</span><small class="mono" style="color:var(--muted)">${esc(t("submitted"))} ${esc(a.createdAt?fmt(a.createdAt,userTz,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"")}</small></div>
+      <h4 style="margin-top:8px">${esc(zh()?(a.itemNameZh||a.itemName):(a.itemName||a.itemNameZh))}${a.role?` <span style="color:var(--muted);font-weight:400">· ${esc(a.role)}</span>`:""}</h4>
+      <div class="who"><div><b>${esc(a.name)}</b>${a.grade?` <span>· ${esc(t("grade",a.grade))}</span>`:""}${a.city?` <span>· ${esc(a.city)}</span>`:""}</div>
+        <div class="mono" style="font-size:13px;user-select:all">${esc(a.email)}</div>${a.phone?`<div class="mono" style="font-size:13px">${esc(a.phone)}</div>`:""}
+        ${a.igpContact?`<div><span>${esc(t("fContact"))}:</span> ${esc(a.igpContact)}</div>`:""}</div>
+      ${a.note?`<div class="msg">${esc(a.note)}</div>`:""}</div>
+    <div class="ctl" data-key="${esc(key)}">
+      <select id="s-${esc(key)}" aria-label="Status">${STATUSES.map(x=>`<option value="${x}"${x===s?" selected":""}>${esc(t("st_"+x))}</option>`).join("")}</select>
+      <input id="o-${esc(key)}" placeholder="${esc(t("ownerPh"))}" aria-label="${esc(t("owner"))}" value="${esc(a.owner||"")}">
+      <textarea id="n-${esc(key)}" placeholder="${esc(t("inote"))}" aria-label="${esc(t("inote"))}">${esc(a.adminNote||"")}</textarea>
+      <button class="btn sm primary" type="button" data-save="${esc(key)}">${esc(t("save"))}</button></div></article>`}).join("")}</div>`}`;
+  $("ak").value=st.aKind;
+  $("ak").onchange=e=>{st.aKind=e.target.value;renderAdmin()};
+  $("aq").oninput=e=>{st.aQ=e.target.value;renderInbox(body);const q=$("aq");q.focus();q.setSelectionRange(q.value.length,q.value.length)};
+  body.querySelectorAll("[data-ast]").forEach(b=>b.onclick=()=>{st.aStatus=st.aStatus===b.dataset.ast?"":b.dataset.ast;renderAdmin()});
+  body.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const key=b.dataset.save;
+    const patch={status:$("s-"+key).value,owner:$("o-"+key).value.trim(),adminNote:$("n-"+key).value.trim()};
+    b.disabled=true;try{const d=await api("/api/admin/apps/"+encodeURIComponent(key),{method:"PATCH",body:patch});const i=st.apps.findIndex(x=>x.id===key);if(i>=0)st.apps[i]=d.app;toast(t("saved"));renderAdmin()}catch(e){toast(e.status===401?e.message:t("errSave"));b.disabled=false}});
+}
+function renderContent(body,tab){
+  const isEv=tab==="events",list=(isEv?st.events:st.projects)||[];
+  const rows=[...list].sort((a,b)=>isEv?String(b.start).localeCompare(String(a.start)):String(a.id).localeCompare(String(b.id)));
+  body.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn primary" type="button" id="c-add">+ ${esc(isEv?t("addEv"):t("addPj"))}</button></div>
+  <div class="tscroll"><table class="ctable"><thead><tr><th>${esc(t("cTitle"))}</th><th>${esc(isEv?t("cWhen"):t("dRole"))}</th><th>${esc(t("cWhere"))}</th><th>${esc(t("cStatus"))}</th><th></th></tr></thead><tbody>
+  ${rows.map(o=>`<tr><td><b>${esc(L(o,isEv?"title":"name"))}</b></td><td class="${isEv?"mono":""}" style="font-size:13px">${esc(isEv?(o.start?fmt(o.start,o.tz||"America/New_York",{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}):""):L(o,"role"))}</td><td style="font-size:13px">${esc(isEv&&o.format==="online"?t("fOnline"):(L(o,"location")||placeLabel(o)))}</td>
+  <td>${o.published===false?`<span class="badge b-draft">${esc(t("draft"))}</span>`:isEv&&isPast(o)?`<span class="badge b-past">${esc(t("pastBadge"))}</span>`:!isEv&&o.status==="filled"?`<span class="badge b-filled">${esc(t("filled"))}</span>`:`<span class="badge b-open">${esc(t("publish"))}</span>`}</td>
+  <td class="acts" data-id="${esc(o.id)}"><button class="btn sm" type="button" data-edit="${esc(o.id)}">${esc(t("edit"))}</button> <button class="btn sm ghost danger" type="button" data-del="${esc(o.id)}">${esc(t("del"))}</button></td></tr>`).join("")}
+  </tbody></table></div>`;
+  $("c-add").onclick=()=>editor(isEv?"ev":"pj",null);
+  body.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editor(isEv?"ev":"pj",b.dataset.edit));
+  body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const td=b.parentElement,id=b.dataset.del;
+    td.innerHTML=`<span style="font-size:13px;margin-right:6px">${esc(t("confirmDel"))}</span><button class="btn sm ghost" type="button" data-k>${esc(t("no"))}</button> <button class="btn sm danger" type="button" data-y>${esc(t("yes"))}</button>`;
+    td.querySelector("[data-k]").onclick=()=>renderAdmin();
+    td.querySelector("[data-y]").onclick=async()=>{try{const d=await api("/api/admin/"+(isEv?"events/":"projects/")+encodeURIComponent(id),{method:"DELETE"});setAdminContent(d.content);toast(t("saved"))}catch(e){toast(e.message||t("errSave"));renderAdmin()}}});
+}
+function opt(list,val){return list.map(([v,l])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(l)}</option>`).join("")}
+function editor(k,id){
+  const o=id?{...find(k,id)}:{};const isEv=k==="ev";
+  const places=Object.entries(PLACES).map(([key,p])=>[key,zh()?p.zh:p.en]);
+  const fld=(lab,idn,val,type)=>`<label>${esc(t(lab))}<input id="${idn}" ${type?`type="${type}"`:""} value="${esc(val||"")}"></label>`;
+  const area=(lab,idn,val)=>`<label>${esc(t(lab))}<textarea id="${idn}">${esc(val||"")}</textarea></label>`;
+  let html;
+  if(isEv){const tz=o.tz||"America/New_York";const z=o.start?utcToZoned(o.start,tz):{date:"",time:"19:00"};
+    html=`${fld("eTitle","c-title",o.title)}${fld("eTitleZh","c-titleZh",o.titleZh)}
+    <div class="two">${fld("eDate","c-date",z.date,"date")}${fld("eTime","c-time",z.time,"time")}</div>
+    <div class="two"><label>${esc(t("eTz"))}<select id="c-tz">${opt(TZS,tz)}</select></label><label>${esc(t("eFormat"))}<select id="c-format">${opt([["online",t("fOnline")],["offline",t("fOffline")]],o.format||"online")}</select></label></div>
+    <label>${esc(t("ePlace"))}<select id="c-place">${opt(places,o.place||"online")}</select></label>
+    <div class="two">${fld("eAddr","c-address",o.address)}${fld("eAddrZh","c-addressZh",o.addressZh)}</div>
+    <div class="two">${fld("eTopic","c-topic",o.topic)}${fld("eTopicZh","c-topicZh",o.topicZh)}</div>
+    <label>${esc(t("eTags"))} <small>${esc(t("eTagsS"))}</small><input id="c-tags" value="${esc((o.tags||[]).join(", "))}"></label>
+    <div class="two"><label>${esc(t("eReg"))}<select id="c-reg">${opt([["external",t("eRegExt")],["request",t("eRegReq")]],o.registration||"external")}</select></label>${fld("eUrl","c-url",o.url,"url")}</div>`;
+  }else{
+    html=`<div class="two">${fld("pName","c-name",o.name)}${fld("pNameZh","c-nameZh",o.nameZh)}</div>
+    <div class="two">${fld("pRole","c-role",o.role)}${fld("pRoleZh","c-roleZh",o.roleZh)}</div>
+    ${area("pSum","c-summary",o.summary)}${area("pSumZh","c-summaryZh",o.summaryZh)}
+    <div class="two"><label>${esc(t("ePlace"))}<select id="c-place">${opt(places,o.place||"online")}</select></label>${fld("pGrade","c-grade",o.grade)}</div>
+    <div class="two">${fld("pLoc","c-location",o.location)}${fld("pLocZh","c-locationZh",o.locationZh)}</div>
+    <div class="two"><label>${esc(t("pStatus"))}<select id="c-status">${opt([["open",t("open")],["filled",t("filled")]],o.status||"open")}</select></label>${fld("pDeadline","c-deadline",o.deadline,"date")}</div>
+    <div class="two">${fld("pCommit","c-commitment",o.commitment)}${fld("pCommitZh","c-commitmentZh",o.commitmentZh)}</div>
+    <label>${esc(t("eTags"))} <small>${esc(t("eTagsS"))}</small><input id="c-tags" value="${esc((o.tags||[]).join(", "))}"></label>`;
+  }
+  openOv(`<div class="eyebrow">${esc(t("adEyebrow"))}</div><h2>${esc(id?(isEv?t("editEv"):t("editPj")):(isEv?t("newEv"):t("newPj")))}</h2>
+  <form class="f" id="c-form" novalidate style="margin-top:14px">${html}
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="c-pub" style="width:auto"${o.published===false?"":" checked"}> ${esc(t("ePub"))}</label>
+  <p class="err" id="c-err" hidden></p>
+  <div class="row"><button class="btn ghost" type="button" id="c-cancel">${esc(t("cancel"))}</button><button class="btn primary" type="submit" id="c-save">${esc(t("save"))}</button></div></form>`,isEv?"":"pj");
+  $("c-cancel").onclick=closeOv;
+  $("c-form").onsubmit=async ev=>{ev.preventDefault();const v=i=>($(i)?$(i).value.trim():"");const err=$("c-err");err.hidden=true;
+    const tags=v("c-tags").split(",").map(s=>s.trim()).filter(Boolean);
+    let doc;
+    if(isEv){if(!v("c-title")||!v("c-date")){err.textContent=t("errReq").split("。")[0];err.textContent=zh()?"请填写英文标题和日期。":"Add a title and a date.";err.hidden=false;return}
+      doc={title:v("c-title"),titleZh:v("c-titleZh"),start:zonedToUtc(v("c-date"),v("c-time")||"00:00",v("c-tz")),tz:v("c-tz"),format:v("c-format"),place:v("c-format")==="online"?"online":v("c-place"),address:v("c-address"),addressZh:v("c-addressZh"),topic:v("c-topic"),topicZh:v("c-topicZh"),tags,registration:v("c-reg"),url:v("c-url"),published:$("c-pub").checked};
+    }else{if(!v("c-name")||!v("c-role")){err.textContent=zh()?"请填写项目名称和岗位。":"Add a project name and a role.";err.hidden=false;return}
+      doc={name:v("c-name"),nameZh:v("c-nameZh"),role:v("c-role"),roleZh:v("c-roleZh"),summary:v("c-summary"),summaryZh:v("c-summaryZh"),place:v("c-place"),grade:v("c-grade"),location:v("c-location"),locationZh:v("c-locationZh"),status:v("c-status"),deadline:v("c-deadline"),commitment:v("c-commitment"),commitmentZh:v("c-commitmentZh"),tags,published:$("c-pub").checked,order:o.order||0};
+    }
+    doc.updatedAt=new Date().toISOString();
+    const docId=id||((isEv?"ev-":"pj-")+Date.now().toString(36));
+    $("c-save").disabled=true;
+    try{const d=await api("/api/admin/"+(isEv?"events/":"projects/")+encodeURIComponent(docId),{method:"PUT",body:doc});setAdminContent(d.content);closeOv();toast(t("saved"))}catch(e){err.textContent=e.message||t("errSave");err.hidden=false;$("c-save").disabled=false}
+  };
+}
+["inbox","events","projects"].forEach(x=>$("at-"+x).onclick=()=>{st.adminTab=x;renderAdmin()});
+function renderLogin(body){
+  body.innerHTML=`<form class="f login" id="login-form" novalidate><h3>${esc(t("loginTitle"))}</h3><p class="sub">${esc(t("loginSub"))}</p>
+    <label>${esc(t("loginName"))} <small>${esc(t("loginNameS"))}</small><input id="l-name" autocomplete="name" value="${esc(st.me)}"></label>
+    <label>${esc(t("loginPw"))}<input id="l-pw" type="password" autocomplete="current-password"></label>
+    <p class="err" id="l-err" hidden></p>
+    <div class="row"><button class="btn primary" type="submit" id="l-btn">${esc(t("loginBtn"))}</button></div></form>`;
+  $("login-form").onsubmit=async ev=>{ev.preventDefault();const err=$("l-err"),btn=$("l-btn");err.hidden=true;
+    btn.disabled=true;btn.textContent=t("signingIn");
+    try{const d=await api("/api/admin/login",{method:"POST",login:true,body:{name:$("l-name").value.trim(),password:$("l-pw").value}});
+      st.token=d.token;st.me=d.name;try{localStorage.setItem("igpHubSession",JSON.stringify({token:d.token,name:d.name}))}catch(e){}
+      await loadAdmin();
+    }catch(e){err.textContent=t({400:"errName",401:"errPw",503:"errNoAdmin"}[e.status]||"errSave");err.hidden=false;btn.disabled=false;btn.textContent=t("loginBtn")}};
+}
+function signOut(){st.token=null;st.apps=null;st.adminErr=false;try{localStorage.removeItem("igpHubSession")}catch(e){}if(st.adminContent){st.adminContent=false;loadPublic()}renderAll();if(!$("admin").hidden)renderAdmin()}
+function setAdminContent(c){st.events=c.events;st.projects=c.projects;st.adminContent=true;renderAll()}
+async function loadAdmin(){
+  if(!st.token)return;st.adminErr=false;st.apps=null;if(!$("admin").hidden)renderAdmin();
+  try{const [a,c]=await Promise.all([api("/api/admin/apps"),api("/api/admin/content")]);st.apps=a.apps;setAdminContent(c)}
+  catch(e){if(st.token){st.adminErr=true}}
+  renderAll();if(!$("admin").hidden)renderAdmin();
+}
+async function loadPublic(){
+  try{const d=await api("/api/content");if(!st.adminContent){st.events=d.events;st.projects=d.projects;renderAll()}}catch(e){}
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=location.hash.slice(1);const adm=h==="admin";
+  $("public").hidden=adm;$("admin").hidden=!adm;
+  document.querySelectorAll(".top nav a").forEach(a=>a.removeAttribute("aria-current"));
+  if(adm){renderAdmin();window.scrollTo(0,0)}
+  else if(h==="events"||h==="projects"){const el=$(h);el&&el.scrollIntoView({block:"start"});const a=document.querySelector(`.top nav a[href="#${h}"]`);a&&a.setAttribute("aria-current","page")}
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- data ---------- */
+applyLang();route();
+loadPublic();if(st.token)loadAdmin();
+setInterval(()=>{if($("admin").hidden)renderStats()},60000);
+})();
+</script>
+</body>
+</html>
